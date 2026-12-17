@@ -16,7 +16,7 @@ It includes current HackerRivals content plus mock data where a value is not yet
 Comments in the file clearly identify mock values.
 
 site-config-template.txt is the clean version.
-It has blank city, leaderboard and changeable link fields, while retaining the real FAQ, rules, code of conduct and WhatsApp URL.
+It has blank city, leaderboard and changeable link fields, while retaining the real FAQ, rules and code of conduct.
 
 To switch to the clean version:
 1. Delete or rename site-config.txt
@@ -30,8 +30,7 @@ Open site-config.txt in any text editor.
 Find [LINKS].
 Replace only the part after the = sign.
 
-Example:
-whatsapp=https://chat.whatsapp.com/L9Z2p06xVni54tesKcIGeL
+Both WhatsApp links open /whatsapp.html for verification. When the group invite changes, update it in the Cloudflare Worker’s encrypted secrets. Keep the invite out of the public site files.
 
 If a link is left blank in the clean template, the website disables that button rather than sending visitors to a broken destination.
 

@@ -6,7 +6,7 @@
 #
 # The FAQ, Competition Rules and Code of Conduct remain populated
 # because they are real HackerRivals content, not mock data.
-# The real WhatsApp community URL is also retained.
+# WhatsApp joins use /whatsapp.html. Store the private invite in the Cloudflare Worker.
 #
 # Blank city and team sections are safely ignored by the website.
 # ================================================================
@@ -23,7 +23,6 @@ sponsor=https://tally.so/r/w5RGR6
 volunteer=https://tally.so/r/mOvb6Y
 host=https://tally.so/r/WOy6ee
 recruiter=https://tally.so/r/w5RGR6
-whatsapp=https://chat.whatsapp.com/L9Z2p06xVni54tesKcIGeL
 complete_leaderboard=#complete-leaderboard-modal
 contact=
 

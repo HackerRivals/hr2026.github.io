@@ -11,7 +11,7 @@
 # decide on the final presentation.
 #
 # REAL CURRENT DATA: leaderboard team names, members and points,
-# FAQ topics, competition rules, code of conduct, WhatsApp URL.
+# FAQ topics, competition rules, and code of conduct.
 # MOCK DISPLAY DATA: city event states and most action URLs.
 #
 # If you replace an image but the old image still appears, increase
@@ -30,7 +30,7 @@ sponsor=https://tally.so/r/w5RGR6
 volunteer=https://tally.so/r/mOvb6Y
 host=https://tally.so/r/WOy6ee
 recruiter=https://tally.so/r/w5RGR6
-whatsapp=https://chat.whatsapp.com/L9Z2p06xVni54tesKcIGeL
+# WhatsApp joins use /whatsapp.html. Store the private invite in the Cloudflare Worker.
 complete_leaderboard=#complete-leaderboard-modal
 contact=mailto:info@hackerrivals.com
 

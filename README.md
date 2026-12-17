@@ -6,7 +6,7 @@ This version is designed so a non programmer can maintain changing website conte
 
 **`site-config.txt`** is the working configuration and currently contains a complete preview of the site. Current public HackerRivals information is prefilled where available. Clearly marked mock values are used for unfinished items such as cash totals, city states and some destination links.
 
-**`site-config-template.txt`** is the clean starting template. Rename it to `site-config.txt` when you want to remove the mock variable data. Real FAQ content, competition rules, Code of Conduct and the WhatsApp community URL are retained in the template so they do not need to be reentered.
+**`site-config-template.txt`** is the clean starting template. Rename it to `site-config.txt` when you want to remove the mock variable data. The template retains the FAQ, competition rules and Code of Conduct. Both community links use `/whatsapp.html` for verification. The Cloudflare Worker stores the WhatsApp invite as an encrypted secret.
 
 ## What `site-config.txt` controls
 

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="strict-origin">
+  <title>Join WhatsApp | HackerRivals</title>
+  <meta name="theme-color" content="#06131b">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png?v=1">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center;
+      background: radial-gradient(circle at 75% 5%, #42158c35, transparent 26rem),
+        radial-gradient(circle at 5% 65%, #00dbeb16, transparent 30rem), #041018;
+      color: #f7fbff; font: 1rem/1.5 Inter, system-ui, sans-serif;
+    }
+    main {
+      width: min(28rem, 100%); min-width: 0; padding: clamp(1rem, 5vw, 2.5rem);
+      background: #081c26; border: 1px solid #3ee1f043; border-radius: .75rem;
+    }
+    img { display: block; width: min(13rem, 90%); height: auto; }
+    h1 {
+      font: 900 clamp(1.8rem, 6vw, 2.3rem)/1.1 Impact, "Arial Narrow", sans-serif;
+      letter-spacing: -.025em; text-transform: uppercase; margin: 1.6rem 0 .6rem;
+    }
+    p { color: #c2d3db; margin: .8rem 0 1.2rem; }
+    a { color: #20e8ef; display: inline-block; margin-top: 1.4rem; }
+    button {
+      min-height: 46px; padding: .65rem 1.25rem; background: #17e86d; color: #00150a;
+      border: 0; border-radius: 5px; cursor: pointer; font: inherit; font-weight: 800;
+    }
+    @media (max-width: 30rem) { main { border: 0; background: transparent; } }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="assets/images/hackerrivals-logo.png" alt="HackerRivals">
+    <h1>Join WhatsApp</h1>
+    <form method="post" action="https://canadian-cloud-whatsapp.matt-4e6.workers.dev/join" id="invite">
+      <input type="hidden" name="group" value="hacker_rivals">
+      <input type="hidden" name="cf-turnstile-response" id="token">
+      <p id="status" role="status">A quick check helps keep spam out of the group. WhatsApp will open automatically.</p>
+      <noscript>Enable JavaScript to complete the check.</noscript>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAG0KiwcvnOr0Qg4D" data-action="hacker_rivals"
+        data-theme="dark" data-response-field="false" data-size="flexible" data-callback="verified"
+        data-error-callback="failed" data-timeout-callback="failed" data-expired-callback="failed"></div>
+      <button type="button" id="retry" hidden>Try again</button>
+    </form>
+    <a href="/">Back to HackerRivals</a>
+  </main>
+  <script>
+    const form = document.getElementById('invite')
+    const message = document.getElementById('status')
+    const retry = document.getElementById('retry')
+    retry.addEventListener('click', () => location.reload())
+    function failed() {
+      message.textContent = 'The check didn’t finish. Please try again.'
+      retry.hidden = false
+      return true
+    }
+    function verified(token) {
+      if (!token) return failed()
+      document.getElementById('token').value = token
+      retry.hidden = true
+      message.textContent = 'Opening WhatsApp…'
+      form.submit()
+    }
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) failed()
+    })
+    setTimeout(() => { if (!window.turnstile) failed() }, 12000)
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer onerror="failed()"></script>
+</body>
+</html>
