@@ -6,7 +6,6 @@
       settings: {},
       links: {},
       cities: [],
-      leaderboard: [],
       faq: [],
       rules: [],
       conduct: [],
@@ -27,10 +26,9 @@
         section = type;
         current = null;
 
-        if (['city', 'team', 'faq', 'rule', 'conduct', 'sponsor'].includes(type)) {
+        if (['city', 'faq', 'rule', 'conduct', 'sponsor'].includes(type)) {
           current = {};
           if (type === 'city') data.cities.push(current);
-          if (type === 'team') data.leaderboard.push(current);
           if (type === 'faq') data.faq.push(current);
           if (type === 'rule') data.rules.push(current);
           if (type === 'conduct') data.conduct.push(current);
@@ -50,17 +48,6 @@
     });
 
     data.cities = data.cities.filter(city => (city.city || '').trim());
-
-    data.leaderboard = data.leaderboard
-      .filter(team => (team.name || '').trim())
-      .map((team, index) => ({
-        rank: Number(team.rank || index + 1),
-        team: team.name,
-        members: (team.members || '').split('|').map(v => v.trim()).filter(Boolean),
-        points: Number(String(team.points || '0').replace(/,/g, '')) || 0,
-        cash: team.cash || '—',
-        logo: team.logo || (index < 5 ? `content/team-logos/${String(index + 1).padStart(2, '0')}-team-logo.png` : 'content/team-logos/default-team.svg')
-      }));
 
     data.faq = data.faq
       .filter(item => (item.question || '').trim())
@@ -145,7 +132,7 @@
 
 
 
-    window.HackerRivalsUI.renderLeaderboard(data.leaderboard, assetVersion);
+
 
     const note = document.getElementById('leaderboard-note');
     if (note) note.textContent = data.settings.leaderboard_note || '';
@@ -223,6 +210,34 @@
     document.getElementById('conduct-content').innerHTML = renderSections(data.conduct, 'Add CONDUCT sections to site-config.txt.');
   }
 
+  async function loadStandings() {
+    const app = 'https://app.hackerrivals.com';
+    try {
+      const response = await fetch(app + '/api/public/leaderboards', {
+        credentials: 'omit', signal: AbortSignal.timeout(10000)
+      });
+      if (!response.ok) throw new Error('Standings unavailable');
+      const { teams } = await response.json();
+      const rows = teams.map(({ position, name, members, points, cash, logoUrl }) => {
+        if (!Number.isSafeInteger(position) || !Number.isSafeInteger(points) ||
+            !Number.isFinite(cash) || !Array.isArray(members)) throw new Error('Invalid standings');
+        const logo = /^\/media\/[a-f0-9-]+\.(png|jpg|webp)$/.test(logoUrl) ? app + logoUrl
+          : /^https:\/\/hackerrivals\.com\/content\/team-logos\/[0-9]+-team-logo\.png$/.test(logoUrl)
+            ? logoUrl : 'assets/images/favicon.png';
+        return { rank: position, team: name, members, points, logo,
+          cash: '$' + cash.toLocaleString('en-US', { minimumFractionDigits: cash % 1 ? 2 : 0, maximumFractionDigits: 2 }) };
+      });
+      window.HackerRivalsUI.renderLeaderboard(rows, '4');
+    } catch {
+      for (const id of ['leaderboard-rows', 'complete-leaderboard-rows']) {
+        const cell = document.getElementById(id);
+        cell.innerHTML = '<tr><td colspan="5">Standings temporarily unavailable. <button class="text-link" type="button">Retry</button></td></tr>';
+        cell.querySelector('button').onclick = loadStandings;
+      }
+    }
+  }
+
+  void loadStandings();
   setupNavigation();
   setupModals();
 
