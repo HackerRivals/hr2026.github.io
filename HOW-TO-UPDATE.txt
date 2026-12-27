@@ -70,11 +70,10 @@ compete
 host
 celebrate
 
-Then change url= to the correct destination page or form.
-
-Example:
-status=compete
-url=https://example.com/team-entry-form
+For compete, leave url= blank. All Compete buttons use the same event list
+at https://app.hackerrivals.com/#events, set by compete= in [LINKS].
+Each entrant checks in there so the app can verify the team size.
+For host or celebrate, set url= to the destination page or form.
 
 Each city image is in content/city-images/.
 The fixed filenames are 01-city.jpg through 06-city.jpg.

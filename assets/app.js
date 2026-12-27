@@ -141,7 +141,7 @@
     const cityGrid = document.getElementById('city-grid');
     const cityCards = data.cities.map(city => {
       const status = ['compete', 'host', 'celebrate'].includes((city.status || '').toLowerCase()) ? city.status.toLowerCase() : 'host';
-      const cityUrl = city.url || data.links.host || '';
+      const cityUrl = status === 'compete' ? data.links.compete : city.url || data.links.host || '';
       const linkClass = cityUrl ? '' : ' disabled-link';
       return `
         <article class="city-card">

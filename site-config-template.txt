@@ -17,8 +17,8 @@ leaderboard_note=
 
 [LINKS]
 underground=https://luma.com/hackerrivals
-compete=https://tally.so/r/nr7dgp
-register_team=https://tally.so/r/nr7dgp
+compete=https://app.hackerrivals.com/#events
+register_team=https://app.hackerrivals.com/#sign-up
 sponsor=https://tally.so/r/w5RGR6
 volunteer=https://tally.so/r/mOvb6Y
 host=https://tally.so/r/WOy6ee
@@ -173,7 +173,7 @@ answer=The audience votes during the event, helps choose the Whammy challenge an
 category=Arena
 anchor=qualify
 question=Who can participate and how do teams qualify?
-answer=Teams can have one to five members. Arena has limited team spots, decided through online qualification two weeks before the event. For the largest Arena events, a 1-hour Online hackathon serves as the selection round. Successful teams advance to the 3-hour Arena competition.
+answer=Teams of 2–5 people, including the captain, can enter Arena. Teams qualify online two weeks before the event. For the largest Arena events, a 1-hour Online hackathon serves as the selection round. Qualifying teams must also check in for the 3-hour Arena competition.
 
 [FAQ 5]
 category=Arena
@@ -222,7 +222,7 @@ answer=Spectators can watch the rounds, participate in voting, enjoy the product
 
 [RULE 1]
 title=Team composition
-text=Teams may have up to five members, with one registered leader. Extra human help outside the registered team can cause immediate elimination.
+text=Arena, Online and Gathering AGI require teams of 2–5 people, including the captain. Teams must enter each listed competition separately. Each participant must check in for that event before registration closes. Teams outside the 2–5 member range cannot compete. Extra human help outside the registered team can cause immediate elimination.
 
 [RULE 2]
 title=Onboarding
@@ -305,7 +305,7 @@ text=Violations can lead to warnings, disqualification, removal, loss of sponsor
 [FAQ 13]
 category=Online
 question=Are the 1-hour online hackathons always qualifiers?
-answer=No. Our 1-hour online hackathons are often standalone events. Some are held two weeks before a major 3-hour in-person event to decide which teams qualify for the in-person competition.
+answer=No. Some Online hackathons are standalone competitions. Others take place two weeks before an Arena event to decide who qualifies. Both require teams of 2–5 people to enter the listed Online event.
 
 [FAQ 14]
 category=Arena
@@ -399,7 +399,7 @@ text=After the final, teams have 60 days to transfer existing listings to their 
 category=Gatherings
 anchor=gatherings
 question=What are Gatherings: Underground and Gatherings: AGI?
-answer=Gatherings: Underground are secret, invite-only networking events. Gathering AGI (Advanced Gathering Intelligence) is a social app-building competition over food and drinks. Everyone joins a team of at least two people, builds an app, tests the results and votes for the top two apps to enter the 12-month Gathering AGI app competition. Arena remains HackerRivals' flagship 3-hour in-person competition; Online remains the 1-hour online hackathon, sometimes used as an Arena qualifier.
+answer=Gatherings: Underground are secret, invite-only networking events. Gathering AGI (Advanced Gathering Intelligence) is a social app-building competition over food and drinks. Teams of 2–5 people build apps, test the results and vote for the top two apps to enter the 12-month Gathering AGI app competition. Arena remains HackerRivals' flagship 3-hour in-person competition. Online is the 1-hour online hackathon, sometimes used as an Arena qualifier.
 
 [FAQ 25]
 category=Gatherings
@@ -411,4 +411,10 @@ answer=Everyone at the Gathering AGI event tests the apps and votes for the top 
 category=Gatherings
 anchor=agi-agenda
 question=What happens at a Gathering AGI event, step by step?
-answer=First, allow 30 minutes for everyone to find or form teams of at least two people; the event does not move on until everyone is on a team. Next comes 15 minutes of team ideation, 15 minutes for teams to share their ideas with the room, and 30 minutes to build an app. After building, everyone gets to try out the apps, supported by HackerRivals' Apple and Google app-store publishing arrangements, subject to review and availability. Everyone then votes for the top two teams, whose apps progress into the 12-month Gathering AGI app competition. The first four timed stages take 90 minutes; testing and voting follow.
+answer=Use the first 30 minutes to form or join a team of 2–5 people. Each teammate must check in for the listed Gathering AGI competition. Next comes 15 minutes of team ideation, 15 minutes for teams to share their ideas with the room, and 30 minutes to build an app. After building, everyone gets to try out the apps, supported by HackerRivals' Apple and Google app-store publishing arrangements, subject to review and availability. Everyone then votes for the top two teams, whose apps progress into the 12-month Gathering AGI app competition. The first four timed stages take 90 minutes. Testing and voting follow.
+
+[FAQ 27]
+category=General
+anchor=team-entry
+question=How do we enter a competition? Can I compete solo?
+answer=You need a team of 2–5 people, including the captain, for Arena, Online and Gathering AGI. If you’re on your own, join a team or add a teammate before entering. Each participant must sign in, open Events, choose the same listed competition and check in with the team. Your entry becomes official once at least two teammates have checked in. A sixth person cannot enter. Repeat this for every competition you want to enter.
