@@ -7,7 +7,7 @@
   <meta name="description" content="Discover HackerRivals Arena, Online and Gatherings, including Underground networking and AGI competitions over food and drinks. Build, compete and earn leaderboard recognition.">
   <title>HackerRivals | Real People. Real Ideas. Real Impact.</title>
   <link rel="icon" type="image/png" href="assets/images/favicon.png?v=1">
-  <link rel="stylesheet" href="assets/styles.css?v=event-scenes-1">
+  <link rel="stylesheet" href="assets/styles.css?v=event-scenes-2">
 </head>
 <body>
   <header class="site-header" id="top">
@@ -17,8 +17,8 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     <nav id="main-nav" class="main-nav" aria-label="Primary navigation">
       <a href="#event-formats">Formats</a>
-      <a href="#leaderboard">Leaderboard</a>
       <a href="#world">Events</a>
+      <a href="#leaderboard">Leaderboard</a>
       <a href="#become-sponsor">Sponsor</a>
       <a href="#resources">FAQ</a>
       <a href="#get-involved">Get involved</a>
@@ -58,12 +58,13 @@
         <article class="event-format-card">
           <p class="eyebrow">1 hour · Online</p>
           <h3>Online</h3>
-          <p>Our 1-hour online hackathons are often standalone competitions. For major Arena events — our 3-hour in-person competitions — they can also serve as the qualifier, held two weeks before the main event to decide which teams advance.</p>
+          <p>Our 1-hour online hackathons are often standalone competitions. For major Arena events - our 3-hour in-person competitions - they can also serve as the qualifier, held two weeks before the main event to decide which teams advance.</p>
         </article>
         <article class="event-format-card">
           <p class="eyebrow">3 hours · In person</p>
           <h3>Arena</h3>
           <p>Our 3-hour in-person events: build, pitch and compete in front of a live audience. With only a limited number of team spots available, online challenges or a 1-hour online competition determine who earns a place on stage.</p>
+          <a class="text-link" data-link="compete" href="https://app.hackerrivals.com/#events">Choose a competition →</a>
         </article>
         <article class="event-format-card">
           <p class="eyebrow">Community · In person</p>
@@ -71,24 +72,6 @@
           <p><strong>Gatherings: Underground</strong> are secret, invite-only networking events. <strong>Gatherings: AGI</strong> are app competitions over food and drinks. Whether you compete or vote as a spectator, all you need is your phone.</p>
           <a class="text-link" href="#faq-gatherings" data-faq-link>Explore Gatherings →</a>
         </article>
-      </div>
-      <div class="qualification-note">
-        <h3>Two weeks before: the selection round</h3>
-        <p>All teams applying for an Arena event take part in an online challenge two weeks beforehand to determine who gets through. For our largest major events, this selection round takes the form of a 1-hour online hackathon. Successful teams advance to the 3-hour in-person event.</p>
-        <a class="text-link" data-link="compete" href="https://app.hackerrivals.com/#events">Choose a competition →</a>
-      </div>
-    </section>
-
-    <section class="section leaderboard-section" id="leaderboard">
-      <div class="section-heading split-heading">
-        <div><p class="eyebrow">Current standings</p><h2>Global <span>leaderboard</span></h2></div>
-        <button class="text-link" id="complete-leaderboard-link" type="button" data-modal="complete-leaderboard-modal">View complete leaderboard →</button>
-      </div>
-      <div class="table-wrap">
-        <table class="leaderboard-table">
-          <thead><tr><th>#</th><th>Team</th><th>Team members</th><th>Overall points</th><th>Cash prize money won</th></tr></thead>
-          <tbody id="leaderboard-rows"><tr><td colspan="5">Loading teams…</td></tr></tbody>
-        </table>
       </div>
     </section>
 
@@ -104,6 +87,19 @@
         <span class="key host">Host</span><span>Bring HackerRivals to the city</span>
       </div>
       <div class="city-grid" id="city-grid"></div>
+    </section>
+
+    <section class="section leaderboard-section" id="leaderboard">
+      <div class="section-heading split-heading">
+        <div><p class="eyebrow">Current standings</p><h2>Global <span>leaderboard</span></h2></div>
+        <button class="text-link" id="complete-leaderboard-link" type="button" data-modal="complete-leaderboard-modal">View complete leaderboard →</button>
+      </div>
+      <div class="table-wrap">
+        <table class="leaderboard-table">
+          <thead><tr><th>#</th><th>Team</th><th>Team members</th><th>Overall points</th><th>Cash prize money won</th></tr></thead>
+          <tbody id="leaderboard-rows"><tr><td colspan="5">Loading teams…</td></tr></tbody>
+        </table>
+      </div>
     </section>
 
     <section class="section involvement" id="get-involved">
@@ -239,7 +235,7 @@
   <dialog class="modal form-modal" id="form-modal" aria-labelledby="form-title"><div class="modal-inner"><button class="modal-close" type="button" aria-label="Close form">×</button><h2 id="form-title">Get involved</h2><p class="form-fallback">Having trouble? <button id="form-reload" type="button">Reload the form</button></p><iframe id="tally-frame" title="Get involved form" src="about:blank"></iframe></div></dialog>
 
   <script src="assets/site-overlays.js?v=2"></script>
-  <script src="assets/mobile-layout.js?v=event-scenes-1"></script>
+  <script src="assets/mobile-layout.js?v=event-scenes-2"></script>
   <script src="assets/app.js?v=team-entry-1"></script>
 </body>
 </html>
