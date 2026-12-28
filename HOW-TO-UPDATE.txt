@@ -16,7 +16,7 @@ It includes current HackerRivals content plus mock data where a value is not yet
 Comments in the file clearly identify mock values.
 
 site-config-template.txt is the clean version.
-It has blank city, leaderboard and changeable link fields, while retaining the real FAQ, rules and code of conduct.
+It has blank city and changeable link fields, while retaining the real FAQ, rules and code of conduct.
 
 To switch to the clean version:
 1. Delete or rename site-config.txt
@@ -37,29 +37,18 @@ If a link is left blank in the clean template, the website disables that button 
 
 C. UPDATE THE LEADERBOARD
 -------------------------
-Find [TEAM 1] through [TEAM 5] in site-config.txt.
-Edit:
-rank=
-name=
-members=
-points=
-cash=
+The app supplies published standings automatically. The homepage shows five
+teams. Choose View complete leaderboard to see all teams, 20 at a time.
+Search by team or player name. Click a team logo, team name or player name
+to open a card. Click the card to see its other side.
 
-Separate team member names with a vertical bar:
-members=Alex Smith | Priya Singh | Morgan Lee
+Captains manage team names and logos under Teams in the app. Players can
+choose which optional details appear for visitors under Profile > Public
+player card. Use Preview public card to check changes before saving.
 
-The website automatically uses these fixed logo filenames:
-TEAM 1 -> content/team-logos/01-team-logo.png
-TEAM 2 -> content/team-logos/02-team-logo.png
-TEAM 3 -> content/team-logos/03-team-logo.png
-TEAM 4 -> content/team-logos/04-team-logo.png
-TEAM 5 -> content/team-logos/05-team-logo.png
-
-To change a team logo, replace the matching PNG file.
-Keep the filename exactly the same.
-
-If the browser still shows the old logo, increase asset_version in site-config.txt.
-For example, change asset_version=2 to asset_version=3.
+The master admin manages historical balances and links to registered teams
+in the app. Historical logos use 01-team-logo.png through 08-team-logo.png
+in content/team-logos/. Keep the filename when replacing a logo.
 
 
 D. CHANGE A CITY TO COMPETE, HOST OR CELEBRATE

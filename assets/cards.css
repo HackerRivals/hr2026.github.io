@@ -1,0 +1,333 @@
+/* A card sizes itself to its panel, dialog or viewport. */
+.rival-card {
+  --aqua: #15edf5;
+  --edge: var(--aqua);
+  --base: #020f18;
+  position: relative;
+  width: min(100%, 27rem);
+  aspect-ratio: 5 / 7;
+  margin-inline: auto;
+  align-self: start;
+  container-type: inline-size;
+  perspective: 1100px;
+  color: #f7fbff;
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.15;
+}
+.rival-card.rc-team { --edge: #ff11b0; }
+.rival-card-front, .rival-card-back {
+  position: absolute;
+  inset: 0;
+  padding: 0 3cqi;
+  border: max(2px, .7cqi) solid var(--edge);
+  border-radius: 2.5cqi;
+  clip-path: polygon(3cqi 0, calc(100% - 3cqi) 0, 100% 3cqi, 100% calc(100% - 3cqi), calc(100% - 3cqi) 100%, 3cqi 100%, 0 calc(100% - 3cqi), 0 3cqi);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  background: radial-gradient(ellipse at 90% 60%, #07314344, transparent 72%), var(--base);
+  box-shadow: 0 10px 25px #01050955, inset 0 0 6cqi #0005;
+  cursor: pointer;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: rotateY(0deg);
+  transition: transform .54s cubic-bezier(.2,.68,.3,1);
+}
+.rival-card-front::after, .rival-card-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(45deg, var(--edge) 2.2cqi, transparent 2.2cqi),
+              linear-gradient(135deg, var(--edge) 2.2cqi, transparent 2.2cqi),
+              linear-gradient(225deg, var(--edge) 2.2cqi, transparent 2.2cqi),
+              linear-gradient(315deg, var(--edge) 2.2cqi, transparent 2.2cqi);
+}
+.rival-card-back { transform: rotateY(180deg); }
+.is-flipped .rival-card-front { transform: rotateY(-180deg); }
+.is-flipped .rival-card-back { transform: rotateY(0deg); }
+@media (prefers-reduced-motion: reduce) {
+  .rival-card-front, .rival-card-back { transition: none; }
+}
+
+.rival-card button, .rival-card a {
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-decoration: none;
+}
+.rival-card :focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.rival-card svg { width: 1em; height: 1em; flex: none; }
+.rc-head, .rival-flip, .rc-stats, .rc-links, .rc-prize {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.rc-head {
+  position: relative;
+  z-index: 1;
+  justify-content: space-between;
+  height: 15.3cqi;
+  padding: 0 1.6cqi;
+  font-size: 3.1cqi;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  border-bottom: .36cqi solid var(--aqua);
+}
+.rc-head img { width: 35%; height: 93%; object-fit: contain; }
+.rc-team .rc-head span { border-left: .23cqi solid var(--aqua); padding: .4em 0 .4em 3.5cqi; }
+.rival-card .rival-flip {
+  height: max(10cqi, 32px);
+  gap: 2.4cqi;
+  font-size: max(3.2cqi, 11px);
+  font-weight: 600;
+  border-top: .32cqi solid var(--aqua);
+}
+.rival-flip::before, .rival-flip::after {
+  content: "";
+  flex: 1;
+  height: .25cqi;
+  margin-inline: 2cqi;
+  background: var(--aqua);
+}
+.rival-flip svg { width: 4.6cqi; height: 4.6cqi; color: var(--aqua); }
+.rival-card button:hover, .rival-card a:hover { color: var(--aqua); background: #0d3c4952; }
+
+/* Skyline, foreground and text are independent layers. */
+.rc-hero {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-inline: -3cqi;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 80%, #264474, #041623 80%);
+}
+.rc-hero .rc-sky { position: absolute; width: 100%; height: 90%; inset: 0; object-fit: cover; }
+.rc-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(#01111ccc, transparent 48%), repeating-linear-gradient(90deg,#18c7ec24 0 1px,transparent 1px 7cqi),
+              repeating-linear-gradient(#18c7ec24 0 1px,transparent 1px 7cqi);
+  mask-image: linear-gradient(#000, transparent 60%);
+}
+.rc-emblem, .rc-portrait {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%);
+  left: 50%;
+  top: 8%;
+  height: 52%;
+  aspect-ratio: 1;
+  color: white;
+  filter: drop-shadow(0 1.5cqi 2cqi #000b);
+}
+.rc-avatar > span, .rc-emblem > span, .rc-portrait > span {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 19cqi;
+  font-weight: 950;
+  letter-spacing: -.04em;
+  border-radius: 100%;
+  background: linear-gradient(145deg, #124261, #061424 55%, #472154);
+  border: .72cqi solid var(--edge);
+}
+.rc-hero img, .rc-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rc-emblem:has(img) { height: 39%; top: 15%; }
+.rc-emblem img { object-fit: contain; }
+.rc-portrait img { object-fit: cover; object-position: center 25%; border-radius: 50%; border: .65cqi solid var(--aqua); }
+.rc-cutout .rc-portrait:has(img) {
+  top: 0;
+  width: 100%;
+  height: 92%;
+  filter: drop-shadow(-.8cqi 0 1cqi #15edf55f) drop-shadow(.8cqi 0 1cqi #ff11b077);
+}
+.rc-cutout .rc-portrait img { border: 0; border-radius: 0; object-fit: contain; object-position: bottom; }
+.rc-avatar:has(img) > span, .rc-emblem:has(img) > span, .rc-portrait:has(img) > span { display: none; }
+.rc-details {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  padding: 14cqi 4.7cqi 3cqi;
+  background: linear-gradient(transparent, #010811ce 34%, var(--base) 85%);
+  text-shadow: 0 .5cqi 1.5cqi #000;
+}
+.rc-name {
+  font-size: 12.1cqi;
+  line-height: 1.04;
+  font-weight: 950;
+  text-transform: uppercase;
+  letter-spacing: .008em;
+  -webkit-text-stroke: .14cqi;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.rc-name.rc-short { font-size: 9.2cqi; }
+.rc-name.rc-medium { font-size: 7.2cqi; }
+.rc-name.rc-long { font-size: 5.5cqi; }
+.rc-alias, .rc-caption, .rc-member > b, .rc-member > span:last-child, .rc-result span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.rc-alias {
+  font-size: 5.9cqi;
+  color: var(--aqua);
+  font-weight: 850;
+  line-height: 1.18;
+  letter-spacing: .01em;
+}
+.rc-caption { margin-top: 1.9cqi; font-size: 2.94cqi; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; }
+.rc-caption + .rc-caption { margin-top: .7cqi; }
+.rc-stats {
+  height: 18.8cqi;
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-size: 3.2cqi;
+  border-top: .32cqi solid var(--aqua);
+}
+.rc-stats > div { flex: 1; min-width: 0; }
+.rc-stats > div + div { border-left: .3cqi solid var(--aqua); }
+.rc-stats b { display: block; font-size: 10.3cqi; font-weight: 950; letter-spacing: -.04em; line-height: 1; margin-bottom: .45cqi; }
+.rc-stats .rc-medium-stat { font-size: 6.7cqi; line-height: 10.3cqi; }
+.rc-stats .rc-small-stat { font-size: 4.1cqi; line-height: 10.3cqi; }
+.rc-member[aria-current] { color: var(--aqua); }
+
+/* Reverse face. Only long user-supplied details need to scroll. */
+.rival-card-back > .rc-name { margin: 2.7cqi 1.5cqi 0; flex: none; }
+.rival-card-back > .rc-alias { margin-inline: 1.5cqi; flex: none; }
+.rc-info, .rc-roster { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 2.8cqi; }
+.rc-label {
+  display: flex;
+  align-items: center;
+  gap: 1.5cqi;
+  text-transform: uppercase;
+  flex: none;
+  border-top: .3cqi solid var(--aqua);
+  font-size: 4.1cqi;
+  font-weight: 900;
+  letter-spacing: .19em;
+  color: var(--aqua);
+  padding: 1cqi 1cqi .6cqi;
+}
+.rc-label::after {
+  content: "";
+  width: 9cqi;
+  height: 2.6cqi;
+  border-bottom: .25cqi solid var(--aqua);
+  border-right: .25cqi solid var(--aqua);
+  transform: skewX(-45deg);
+  margin-bottom: 1cqi;
+}
+.rc-team .rc-label {
+  color: white;
+  justify-content: space-between;
+  border-bottom: 1px solid #28728b;
+  margin-bottom: .4cqi;
+}
+.rc-team .rc-label::after {
+  border: none;
+  width: 8cqi;
+  margin: 0;
+  height: 1.7cqi;
+  background: repeating-linear-gradient(90deg, var(--aqua) 0 2.1cqi, transparent 2.1cqi 3cqi);
+}
+.rc-about, .rc-tools, .rc-roster {
+  overflow: auto;
+  scrollbar-color: #2c829d transparent;
+  scrollbar-width: thin;
+}
+.rc-about { flex: 1; margin: .45cqi 1cqi 2cqi; font-size: 4.9cqi; line-height: 1.2; font-weight: 550; overflow-wrap: anywhere; cursor: text; }
+.rc-tools { display: flex; align-items: center; gap: 1.5cqi; margin: .5cqi 1cqi 2cqi; flex: none; cursor: auto; }
+.tech-logo { width: 1.2rem; height: 1.2rem; flex: none; object-fit: contain; }
+.rc-tools .tech-logo { width: 5cqi; height: 5cqi; }
+.rc-tools > span > span { overflow: hidden; text-overflow: ellipsis; }
+.rc-tools > span:has(.tech-logo) { font-size: 2.86cqi; letter-spacing: 0; }
+.tech-picker { display: grid; gap: .45rem; min-width: 0; grid-template-columns: minmax(0,1fr); }
+.tech-options { display: flex; gap: .4rem; flex-wrap: wrap; }
+.tech-options:empty { display: none; }
+.tech-options button {
+  display: inline-flex; gap: .45rem; align-items: center; padding: .38rem .64rem;
+  background: #04131d; color: var(--ink); border: 1px solid #315565;
+  font-size: .86rem; font-weight: 650; border-radius: .5rem; cursor: pointer; min-height: 38px;
+}
+.tech-options button:hover, .tech-options button:focus-visible { background: #0a2d37; border-color: var(--cyan); }
+.rc-tools > span {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4cqi;
+  min-height: 8cqi;
+  border: .3cqi solid var(--aqua);
+  border-radius: 2.2cqi;
+  padding: 1.2cqi;
+  font-size: 3.4cqi;
+  text-align: center;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  font-weight: 750;
+  flex: 1;
+  white-space: nowrap;
+}
+.rc-results { flex: none; min-height: 31.5cqi; }
+.rc-result, .rival-card .rc-member {
+  display: flex;
+  gap: 2cqi;
+  align-items: center;
+  width: 100%;
+  padding: 0 1cqi;
+  font-size: 4.55cqi;
+  line-height: 1.15;
+  font-weight: 550;
+}
+.rc-result { height: 8.3cqi; }
+.rc-result + .rc-result, .rival-card .rc-member + .rc-member { border-top: 1px solid #225866; }
+.rc-result svg { color: var(--gold); }
+.rc-result b { margin-left: auto; text-transform: uppercase; font-weight: 850; }
+.rc-empty { margin: 1cqi; font-size: 3.8cqi; color: var(--muted); }
+.rc-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  height: 95%;
+  max-height: 10.2cqi;
+  flex: none;
+  border-radius: 100%;
+  overflow: hidden;
+  border: .27cqi solid var(--aqua);
+}
+.rc-avatar > span { font-size: 3.5cqi; border: none; }
+.rival-card .rc-member { flex: 1; min-height: 7.2cqi; max-height: 11.5cqi; }
+.rc-member b { font-size: 4.6cqi; font-weight: 800; }
+.rc-member > span:last-child { border-left: .25cqi solid var(--aqua); padding-left: 2cqi; margin-left: auto; max-width: 43%; text-transform: uppercase; font-size: 2.85cqi; font-weight: 750; letter-spacing: .08em; }
+.rc-prize, .rc-links {
+  height: 13.5cqi;
+  font-size: 3.8cqi;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  border-top: .3cqi solid var(--aqua);
+}
+.rc-prize { justify-content: space-between; padding: 0 1cqi; font-size: 3.35cqi; }
+.rc-prize b { font-size: 5.8cqi; letter-spacing: -.025em; font-weight: 950; }
+.rc-links a { display: flex; flex: 1; align-items: center; justify-content: center; gap: 2cqi; height: 65%; }
+.rc-links a + a { border-left: .25cqi solid var(--aqua); }
+.rc-links svg { width: 6.7cqi; height: 6.7cqi; }

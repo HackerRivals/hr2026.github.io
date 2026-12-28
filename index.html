@@ -7,7 +7,8 @@
   <meta name="description" content="Discover HackerRivals Arena, Online and Gatherings, including Underground networking and AGI competitions over food and drinks. Build, compete and earn leaderboard recognition.">
   <title>HackerRivals | Real People. Real Ideas. Real Impact.</title>
   <link rel="icon" type="image/png" href="assets/images/favicon.png?v=1">
-  <link rel="stylesheet" href="assets/styles.css?v=event-scenes-3">
+  <link rel="stylesheet" href="assets/styles.css?v=standings-1">
+  <link rel="stylesheet" href="assets/cards.css?v=standings-1">
 </head>
 <body>
   <header class="site-header" id="top">
@@ -109,11 +110,11 @@
     <section class="section leaderboard-section" id="leaderboard">
       <div class="section-heading split-heading">
         <div><p class="eyebrow">Current standings</p><h2>Global <span>leaderboard</span></h2></div>
-        <button class="text-link" id="complete-leaderboard-link" type="button" data-modal="complete-leaderboard-modal">View complete leaderboard →</button>
+        <button class="text-link" id="complete-leaderboard-link" type="button" data-modal="complete-leaderboard-modal" aria-haspopup="dialog">View complete leaderboard →</button>
       </div>
       <div class="table-wrap">
-        <table class="leaderboard-table">
-          <thead><tr><th>#</th><th>Team</th><th>Team members</th><th>Overall points</th><th>Cash prize money won</th></tr></thead>
+        <table class="leaderboard-table" aria-label="Top five teams">
+          <thead><tr><th aria-label="Rank">#</th><th>Team</th><th>Team members</th><th>Points</th><th>Prize money</th></tr></thead>
           <tbody id="leaderboard-rows"><tr><td colspan="5">Loading teams…</td></tr></tbody>
         </table>
       </div>
@@ -248,11 +249,35 @@
 <article class="team-profile"><img src="content/team-profiles/rohan-CTi78fe2.webp" alt="Rohan Dani" loading="lazy"><h3>Rohan Dani</h3><p class="team-role">Entertainment</p><p>Curating engaging activities and entertainment to keep the energy high throughout the event.</p></article>
 <article class="team-profile"><img src="content/team-profiles/wanes-ABn5jQgf.webp" alt="Wanes Tutunjian" loading="lazy"><h3>Wanes Tutunjian</h3><p class="team-role">Team Operations</p><p>Jumping in wherever needed, supporting event logistics, contestant coordination, and behind-the-scenes problem-solving to keep everything running smoothly.</p></article>
 <article class="team-profile"><img src="content/team-profiles/join-BfYkcbS8.webp" alt="Could be You" loading="lazy"><h3>Could be You</h3><p class="team-role">Join Our Team</p><p>Join our team and help create amazing gaming experiences!</p><a class="btn btn-primary" href="https://tally.so/r/mOvb6Y" target="_blank" rel="noopener noreferrer">Join Us ↗</a></article></div></div></dialog>
-  <dialog class="modal wide-modal" id="complete-leaderboard-modal" aria-labelledby="complete-leaderboard-title"><div class="modal-inner"><button class="modal-close" type="button" aria-label="Close leaderboard">×</button><h2 id="complete-leaderboard-title">Complete leaderboard</h2><div class="modal-content"><label class="search-label" for="team-search">Search by team name</label><input id="team-search" type="search" placeholder="Find your team…" autocomplete="off"><div class="table-wrap"><table class="leaderboard-table"><thead><tr><th>#</th><th>Team</th><th>Team members</th><th>Overall points</th><th>Cash prize money won</th></tr></thead><tbody id="complete-leaderboard-rows"><tr><td colspan="5">Loading teams…</td></tr></tbody></table></div><div class="leaderboard-pagination"><button type="button" id="teams-previous">← Previous 10</button><p id="teams-page-status" aria-live="polite"></p><button type="button" id="teams-next">Next 10 →</button></div></div></div></dialog>
+  <dialog class="modal wide-modal" id="complete-leaderboard-modal" aria-labelledby="complete-leaderboard-title">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" aria-label="Close leaderboard">×</button>
+      <h2 id="complete-leaderboard-title">Complete leaderboard</h2>
+      <input id="team-search" type="search" aria-label="Search by team or member name" placeholder="Search teams or members…" autocomplete="off" disabled>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Team standings">
+        <table class="leaderboard-table" aria-labelledby="complete-leaderboard-title">
+          <thead><tr><th aria-label="Rank">#</th><th>Team</th><th>Team members</th><th>Points</th><th>Prize money</th></tr></thead>
+          <tbody id="complete-leaderboard-rows"><tr><td colspan="5">Loading teams…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="leaderboard-pagination">
+        <button type="button" id="teams-previous" disabled>← Previous</button>
+        <p id="teams-page-status" role="status"></p>
+        <button type="button" id="teams-next" disabled>Next →</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="modal" id="standings-profile" aria-label="Profile">
+    <div class="profile-toolbar">
+      <button type="button" class="text-link" data-action="board-team" hidden>← Team profile</button>
+      <button class="modal-close" type="button" aria-label="Close profile" autofocus>×</button>
+    </div>
+    <div id="standings-card"></div>
+  </dialog>
   <dialog class="modal form-modal" id="form-modal" aria-labelledby="form-title"><div class="modal-inner"><button class="modal-close" type="button" aria-label="Close form">×</button><h2 id="form-title">Get involved</h2><p class="form-fallback">Having trouble? <button id="form-reload" type="button">Reload the form</button></p><iframe id="tally-frame" title="Get involved form" src="about:blank"></iframe></div></dialog>
 
-  <script src="assets/site-overlays.js?v=2"></script>
+  <script type="module" src="assets/site-overlays.js?v=standings-1"></script>
   <script src="assets/mobile-layout.js?v=event-scenes-2"></script>
-  <script src="assets/app.js?v=upcoming-1"></script>
+  <script type="module" src="assets/app.js?v=standings-1"></script>
 </body>
 </html>

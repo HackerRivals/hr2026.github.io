@@ -333,20 +333,17 @@
   async function loadStandings() {
     try {
       const response = await fetch(app + '/api/public/leaderboards', {
-        credentials: 'omit', signal: AbortSignal.timeout(10000)
+        credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(10000)
       });
       if (!response.ok) throw new Error('Standings unavailable');
       const { teams } = await response.json();
-      const rows = teams.map(({ position, name, members, points, cash, logoUrl }) => {
-        if (!Number.isSafeInteger(position) || !Number.isSafeInteger(points) ||
-            !Number.isFinite(cash) || !Array.isArray(members)) throw new Error('Invalid standings');
-        const logo = /^\/media\/[a-f0-9-]+\.(png|jpg|webp)$/.test(logoUrl) ? app + logoUrl
-          : /^https:\/\/hackerrivals\.com\/content\/team-logos\/[0-9]+-team-logo\.png$/.test(logoUrl)
-            ? logoUrl : 'assets/images/favicon.png';
-        return { rank: position, team: name, members, points, logo,
-          cash: '$' + cash.toLocaleString('en-US', { minimumFractionDigits: cash % 1 ? 2 : 0, maximumFractionDigits: 2 }) };
-      });
-      window.HackerRivalsUI.renderLeaderboard(rows, '4');
+      for (const {position, name, members, points, cash} of teams) {
+        if (!Number.isSafeInteger(position) || !Number.isSafeInteger(points) || !Number.isFinite(cash) ||
+            typeof name !== 'string' || !Array.isArray(members) || !members.every(member => typeof member === 'string')) {
+          throw new Error('Invalid standings');
+        }
+      }
+      window.HackerRivalsUI.renderLeaderboard(teams, app);
     } catch {
       for (const id of ['leaderboard-rows', 'complete-leaderboard-rows']) {
         const cell = document.getElementById(id);

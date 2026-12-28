@@ -4,7 +4,7 @@ This version is designed so a non programmer can maintain changing website conte
 
 ## Two configuration files
 
-**`site-config.txt`** is the working configuration and currently contains a complete preview of the site. Current public HackerRivals information is prefilled where available. Clearly marked mock values are used for unfinished items such as cash totals, city states and some destination links.
+**`site-config.txt`** is the working configuration. It contains the site copy, default city cards and destination links. The app supplies published standings and upcoming events.
 
 **`site-config-template.txt`** is the clean starting template. Rename it to `site-config.txt` when you want to remove the mock variable data. The template retains the FAQ, competition rules and Code of Conduct. Both community links use `/whatsapp.html` for verification. The Cloudflare Worker stores the WhatsApp invite as an encrypted secret.
 
@@ -12,7 +12,6 @@ This version is designed so a non programmer can maintain changing website conte
 
 * external links
 * city names, countries, Compete / Host / Celebrate state and host links
-* leaderboard team names, members, points and cash totals
 * FAQ content
 * competition rules
 * Code of Conduct content
@@ -25,19 +24,17 @@ The homepage reads the app’s public events feed without credentials. The next 
 
 Upcoming Gatherings link to the matching app event. Other events and the default Compete and Celebrate buttons open the event list. Keep venue names, addresses and RSVP links for both Underground and AGI out of public configuration, descriptions and images. The app shows these details only after sign-in.
 
+## Leaderboard and profiles
+
+The homepage reads the public standings from the app and shows the top five teams. **View complete leaderboard** shows all ranked teams in groups of 20. Search by team or member. Team names, logos and member names open flippable profile cards.
+
+Card requests use the public API without credentials. Players manage optional details in **Profile → Public player card** in the app. Historical entries without linked accounts use the published names and team totals. Their logos live in `content/team-logos/` under the original numbered filenames.
+
+The app repository maintains the shared card renderer. With both repositories side by side, run `node scripts/sync-leaderboard.mjs` from the app repository to refresh the local copies. Deploy the app before publishing the Pages site.
+
 ## Replaceable images
 
-Team logos use permanent filenames in `content/team-logos/`:
-
-* `01-team-logo.png`
-* `02-team-logo.png`
-* `03-team-logo.png`
-* `04-team-logo.png`
-* `05-team-logo.png`
-
-Replace the image without changing its filename.
-
-City images use the same approach in `content/city-images/` with `01-city.jpg` through `06-city.jpg`.
+City images use fixed filenames in `content/city-images/` with `01-city.jpg` through `06-city.jpg`.
 
 Sponsor assets that are stored locally live in `content/sponsor-logos/`. The sponsor list and image paths are controlled by `[SPONSOR]` sections in the text config.
 
