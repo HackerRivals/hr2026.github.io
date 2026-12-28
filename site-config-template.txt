@@ -172,8 +172,8 @@ answer=The audience votes during the event, helps choose the Whammy challenge an
 [FAQ 4]
 category=Arena
 anchor=qualify
-question=Who can participate and how do teams qualify?
-answer=Teams of 2–5 people, including the captain, can enter Arena. Teams qualify online two weeks before the event. For the largest Arena events, a 1-hour Online hackathon serves as the selection round. Qualifying teams must also check in for the 3-hour Arena competition.
+question=Who can enter Arena and how does the selection round work?
+answer=Teams of 2–5 people, including the captain, can enter Arena. Two weeks before the event, every team competes in an online challenge to earn a spot. For the largest Arena events, the selection round is a 1-hour Online hackathon. Qualifying teams advance to the 3-hour in-person competition, where each teammate must check in separately.
 
 [FAQ 5]
 category=Arena
