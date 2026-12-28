@@ -246,7 +246,7 @@ text=Arena has limited team spots, determined through online qualification two w
 
 [RULE 7]
 title=Equipment and internet
-text=Teams bring their own laptops, peripherals and adapters. Internet is provided, but speed and stability are not guaranteed.
+text=AGI competitors and spectators can take part using just their phones. For Online and Arena, teams bring their own laptops, peripherals and adapters. Venues provide internet, but speed and stability are not guaranteed.
 
 [RULE 8]
 title=Age
@@ -304,6 +304,7 @@ text=Violations can lead to warnings, disqualification, removal, loss of sponsor
 
 [FAQ 13]
 category=Online
+anchor=online-qualifiers
 question=Are the 1-hour online hackathons always qualifiers?
 answer=No. Some Online hackathons are standalone competitions. Others take place two weeks before an Arena event to decide who qualifies. Both require teams of 2–5 people to enter the listed Online event.
 
@@ -406,6 +407,12 @@ category=Gatherings
 anchor=agi-judging
 question=How are Gathering AGI results, leaderboard points and prizes decided?
 answer=Everyone at the Gathering AGI event tests the apps and votes for the top two teams, whose apps enter the 12-month Gathering AGI app competition. The longer competition uses metrics accessible through HackerRivals' Apple and Google store accounts to score participating apps. The eventual winner receives additional leaderboard points and cash prizes, with amounts set for the event. Apps must remain functional through the final to qualify. Arena and Online have their own separate judging arrangements.
+
+[FAQ 28]
+category=Gatherings
+anchor=agi-phone
+question=Do I need a laptop for AGI?
+answer=No. AGI is designed for both competitors and spectators to take part with just a smartphone. Competitors can join a team, check in, pitch and build an app. Spectators can try the apps and vote for their favorite teams from their phones.
 
 [FAQ 26]
 category=Gatherings

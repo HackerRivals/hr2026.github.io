@@ -7,7 +7,7 @@
   <meta name="description" content="Discover HackerRivals Arena, Online and Gatherings, including Underground networking and AGI competitions over food and drinks. Build, compete and earn leaderboard recognition.">
   <title>HackerRivals | Real People. Real Ideas. Real Impact.</title>
   <link rel="icon" type="image/png" href="assets/images/favicon.png?v=1">
-  <link rel="stylesheet" href="assets/styles.css?v=shared-accounts-1">
+  <link rel="stylesheet" href="assets/styles.css?v=event-scenes-1">
 </head>
 <body>
   <header class="site-header" id="top">
@@ -68,7 +68,7 @@
         <article class="event-format-card">
           <p class="eyebrow">Community · In person</p>
           <h3>Gatherings</h3>
-          <p><strong>Gatherings: Underground</strong> are secret, invite-only networking events. <strong>Gatherings: AGI</strong> are competitions over food and drinks.</p>
+          <p><strong>Gatherings: Underground</strong> are secret, invite-only networking events. <strong>Gatherings: AGI</strong> are app competitions over food and drinks. Whether you compete or vote as a spectator, all you need is your phone.</p>
           <a class="text-link" href="#faq-gatherings" data-faq-link>Explore Gatherings →</a>
         </article>
       </div>
@@ -124,21 +124,65 @@
       </article>
     </section>
 
-    <section class="section event-flow" id="host">
+    <section class="section event-flow" id="host" aria-labelledby="experience-title">
       <div class="section-heading centered">
-        <p class="eyebrow">Arena · The 3-hour in-person experience</p>
-        <h2>What an event <span>feels like</span></h2><p>From earning your spot to the final pitch. Select a stage for the details.</p>
+        <p class="eyebrow" id="experience-prompt">Choose your competition</p>
+        <h2 id="experience-title">What an event <span>feels like</span></h2>
       </div>
-      <div class="timeline" tabindex="0" role="region" aria-label="Eight event stages; scroll horizontally to explore">
-        <article class="timeline-step"><div class="step-number">1</div><div class="step-icon" aria-hidden="true">★</div><h3><a href="#faq-qualify" data-faq-link>Earn your spot</a></h3></article>
-        <article class="timeline-step"><div class="step-number">2</div><div class="step-icon" aria-hidden="true">✉</div><h3><a href="#faq-challenge" data-faq-link>Challenge shared</a></h3></article>
-        <article class="timeline-step"><div class="step-number">3</div><div class="step-icon" aria-hidden="true">⌖</div><h3><a href="#faq-arrival" data-faq-link>Teams arrive</a></h3></article>
-        <article class="timeline-step"><div class="step-number">4</div><div class="step-icon" aria-hidden="true">⌨</div><h3><a href="#faq-build" data-faq-link>Build time</a></h3></article>
-        <article class="timeline-step"><div class="step-number">5</div><div class="step-icon" aria-hidden="true">●</div><h3><a href="#faq-first-pitch" data-faq-link>First pitch</a></h3></article>
-        <article class="timeline-step whammy"><div class="step-number">6</div><div class="step-icon" aria-hidden="true">ϟ</div><h3><a href="#faq-whammy" data-faq-link>The Whammy</a></h3></article>
-        <article class="timeline-step"><div class="step-number">7</div><div class="step-icon" aria-hidden="true">▥</div><h3><a href="#faq-elimination" data-faq-link>Elimination</a></h3></article>
-        <article class="timeline-step final"><div class="step-number">8</div><div class="step-icon" aria-hidden="true">♜</div><h3><a href="#faq-final" data-faq-link>The final</a></h3></article>
+      <div class="experience-picker" role="radiogroup" aria-labelledby="experience-prompt">
+        <label class="experience agi">
+          <input type="radio" name="experience" value="agi" aria-controls="flow-agi" checked>
+          <img src="assets/images/experience-agi.webp" width="900" height="600" loading="lazy" alt="">
+          <strong>AGI</strong>
+          <span>In person<span> · Gathering</span></span>
+        </label>
+        <label class="experience online">
+          <input type="radio" name="experience" value="online" aria-controls="flow-online">
+          <img src="assets/images/experience-online.webp" width="900" height="600" loading="lazy" alt="">
+          <strong>Online</strong>
+          <span>1 hour<span> · Remote</span></span>
+        </label>
+        <label class="experience arena">
+          <input type="radio" name="experience" value="arena" aria-controls="flow-arena">
+          <img src="assets/images/experience-arena.webp" width="900" height="600" loading="lazy" alt="">
+          <strong>Arena</strong>
+          <span>3 hours<span> · Live on stage</span></span>
+        </label>
       </div>
+
+      <section class="experience-story agi" id="flow-agi" aria-label="AGI stages">
+        <p>Build an app with people you just met or back a team from the next table. <strong>All you need is your phone.</strong></p>
+        <ol class="timeline">
+          <li><h3>Team up</h3>Meet local builders over food and drinks. You have 30 minutes to <a href="#faq-team-entry" data-faq-link>check in</a> with a team of 2–5.</li>
+          <li><h3>Pitch the room</h3>Once you know the challenge, take 15 minutes to plan. Then <a href="#faq-agi-agenda" data-faq-link>pitch your idea</a> to the room.</li>
+          <li><h3>Build the app</h3>With 30 minutes on the clock, turn your team’s pitch into a working app <a href="#faq-agi-phone" data-faq-link>on your phone</a>.</li>
+          <li><h3>Win the room</h3>See what the other teams built. Spectators try the apps on their phones and <a href="#faq-agi-judging" data-faq-link>vote for their favorites</a>.</li>
+        </ol>
+      </section>
+
+      <section class="experience-story online" id="flow-online" aria-label="Online stages">
+        <p>There’s a minute left and your teammate spots a bug. <strong>Do you risk one last fix?</strong></p>
+        <ol class="timeline">
+          <li><h3>Get connected</h3>Meet your team of 2–5 online. Each teammate <a href="#faq-team-entry" data-faq-link>checks in</a> for the same round.</li>
+          <li><h3>See the challenge</h3>Read the brief together. What’s the one feature you can bring to life in 60 minutes?</li>
+          <li><h3>Divide the work</h3>Share your screen, split up the build and test the pieces together while the clock ticks down.</li>
+          <li><h3>Beat the clock</h3>Submit before time runs out. Some rounds stand alone. Others double as <a href="#faq-online-qualifiers" data-faq-link>Arena qualifiers</a>.</li>
+        </ol>
+      </section>
+
+      <section class="experience-story arena" id="flow-arena" aria-label="Arena stages">
+        <p>The lights come up. Your pitch lands. <strong>Then the crowd changes the challenge.</strong></p>
+        <ol class="timeline">
+          <li><h3>Earn your spot</h3>Two weeks before the show, compete in an <a href="#faq-qualify" data-faq-link>online qualifier</a> for a place on stage.</li>
+          <li><h3>Get the challenge</h3>On the <a href="#faq-challenge" data-faq-link>morning of the event</a>, your team finds out what you’ll be building.</li>
+          <li><h3>Arrive at the Arena</h3>Bring your gear, find your teammates and <a href="#faq-arrival" data-faq-link>check in at the venue</a>.</li>
+          <li><h3>Build backstage</h3>As the crowd takes their seats, open your laptops in the <a href="#faq-build" data-faq-link>build room</a> and start coding.</li>
+          <li><h3>Take the mic</h3>You have <a href="#faq-first-pitch" data-faq-link>five minutes on stage</a> to make the audience believe in your idea.</li>
+          <li><h3>The Whammy</h3>The audience votes on <a href="#faq-whammy" data-faq-link>a surprise twist</a>. Now you have to work it into your solution.</li>
+          <li><h3>Face elimination</h3>Show how you adapted. The audience votes to send <a href="#faq-elimination" data-faq-link>two teams to the final</a>.</li>
+          <li><h3>The final</h3>Make your last pitch. The crowd and judges vote to decide <a href="#faq-final" data-faq-link>who takes the trophy</a>.</li>
+        </ol>
+      </section>
     </section>
 
     <section class="section community-panel" id="community">
@@ -195,7 +239,7 @@
   <dialog class="modal form-modal" id="form-modal" aria-labelledby="form-title"><div class="modal-inner"><button class="modal-close" type="button" aria-label="Close form">×</button><h2 id="form-title">Get involved</h2><p class="form-fallback">Having trouble? <button id="form-reload" type="button">Reload the form</button></p><iframe id="tally-frame" title="Get involved form" src="about:blank"></iframe></div></dialog>
 
   <script src="assets/site-overlays.js?v=2"></script>
-  <script src="assets/mobile-layout.js?v=formats-2"></script>
+  <script src="assets/mobile-layout.js?v=event-scenes-1"></script>
   <script src="assets/app.js?v=team-entry-1"></script>
 </body>
 </html>

@@ -17,7 +17,6 @@
       document.querySelectorAll('.involve-card').forEach(card => {
         fold([...card.querySelectorAll('h3, p, a')], card.querySelector('h3').textContent);
       });
-      fold([document.querySelector('.timeline')], 'Explore the 8 event stages');
       fold([document.getElementById('faq-list')], 'Browse all questions');
       if (mobile.matches) document.querySelectorAll('.faq-item').forEach(item => item.open = false);
       function reveal() {
