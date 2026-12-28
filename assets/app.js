@@ -1,5 +1,7 @@
 (() => {
   const CONFIG_FILE = 'site-config.txt';
+  const app = 'https://app.hackerrivals.com';
+  const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 
   function parseConfig(text) {
     const data = {
@@ -122,6 +124,123 @@
     el.addEventListener('click', e => e.preventDefault());
   }
 
+  function publicEvent(row) {
+    if (!row || typeof row.id !== 'string' || !uuid.test(row.id) || typeof row.startAt !== 'string') return;
+    const start = Date.parse(row.startAt);
+    if (!Number.isFinite(start) || !['gatherings', 'online', 'arena'].includes(row.format)) return;
+    const gathering = row.format === 'gatherings';
+    const underground = gathering && row.kind === 'underground';
+    const label = gathering ? (underground ? 'Underground' : 'Gathering AGI') : row.format === 'arena' ? 'Arena' : 'Online';
+    const place = [row.location, gathering ? null : row.region, row.country]
+      .filter(value => typeof value === 'string' && value.trim()).join(', ');
+    // Only accept media paths owned by the app. Never render an RSVP URL or venue from the feed.
+    const picture = typeof row.imageUrl === 'string' && row.imageUrl.match(/^\/media\/([^/]+)\.(?:webp|jpg|png)$/);
+    return {
+      id: row.id, start, label, place, underground,
+      name: typeof row.name === 'string' && row.name.trim() ? row.name.trim() : label,
+      timeZone: typeof row.timeZone === 'string' && row.timeZone ? row.timeZone : 'UTC',
+      image: picture && uuid.test(picture[1]) ? app + row.imageUrl : '',
+      href: app + (gathering ? '/#gathering/' + row.id : '/#events')
+    };
+  }
+
+  function eventCard(event) {
+    const card = document.getElementById('upcoming-event').content.firstElementChild.cloneNode(true);
+    const image = card.querySelector('img');
+    const fallback = 'assets/images/hero-stage-live.webp';
+    if (event.image) image.addEventListener('error', () => { image.src = fallback; }, { once: true });
+    image.src = event.image || fallback;
+    card.querySelector('.event-format').textContent = event.label;
+    const name = card.querySelector('h3');
+    name.textContent = event.name;
+    name.title = event.name;
+    const place = card.querySelector('p');
+    place.textContent = event.place;
+    place.title = event.place;
+    place.hidden = !event.place;
+    const date = card.querySelector('time');
+    const start = new Date(event.start);
+    date.dateTime = start.toISOString();
+    const options = { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' };
+    try {
+      date.textContent = start.toLocaleString('en-US', { ...options, timeZone: event.timeZone });
+    } catch {
+      date.textContent = start.toLocaleString('en-US', { ...options, timeZone: 'UTC' });
+    }
+    const link = card.querySelector('a');
+    const action = event.underground ? 'Celebrate' : 'Compete';
+    link.classList.add(action.toLowerCase());
+    link.textContent = action + ' →';
+    link.href = event.href;
+    link.setAttribute('aria-label', action + ' at ' + event.name + (event.place ? ', ' + event.place : ''));
+    card.classList.toggle('underground', event.underground);
+    const timer = card.querySelector('[role=timer]');
+    const digits = timer.querySelectorAll('b');
+    function tick(now) {
+      const left = Math.max(0, Math.ceil((event.start - now) / 1000));
+      const values = [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
+      digits.forEach((digit, i) => {
+        const text = String(values[i]).padStart(2, '0');
+        if (digit.textContent !== text) digit.textContent = text;
+      });
+      timer.setAttribute('aria-label', event.name + ' starts in ' +
+        values.map((value, i) => value + ' ' + ['day', 'hour', 'minute', 'second'][i] + (value === 1 ? '' : 's')).join(', '));
+    }
+    return { card, tick };
+  }
+
+  function showUpcomingEvents(grid) {
+    const defaults = [...grid.querySelectorAll('.city-card:not(.other-city)')].slice(0, 6);
+    const host = grid.querySelector('.other-city');
+    let events = [], cards = [], signature = '[]', fetching = false;
+
+    function update(now) {
+      events = events.filter(event => event.start > now);
+      const upcoming = events.slice(0, 6);
+      const key = JSON.stringify(upcoming);
+      if (key !== signature) {
+        signature = key;
+        cards = upcoming.map(eventCard);
+        grid.replaceChildren(...cards.map(item => item.card), ...defaults.slice(cards.length), host);
+      }
+      cards.forEach(item => item.tick(now));
+    }
+
+    async function refresh() {
+      if (fetching || document.hidden) return;
+      fetching = true;
+      try {
+        const response = await fetch(app + '/api/public/events', {
+          credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(10000)
+        });
+        if (!response.ok) throw new Error('Events unavailable');
+        const data = await response.json();
+        events = data.events.map(publicEvent).filter(Boolean)
+          .sort((a, b) => a.start - b.start || a.id.localeCompare(b.id));
+      } catch {
+        events = [];
+      } finally {
+        fetching = false;
+        update(Date.now());
+      }
+    }
+
+    void refresh();
+    setInterval(refresh, 60_000);
+    setInterval(() => {
+      if (!events.length || document.hidden) return;
+      const now = Date.now();
+      if (events[0].start <= now) update(now);
+      else cards.forEach(item => item.tick(now));
+    }, 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        update(Date.now());
+        void refresh();
+      }
+    });
+  }
+
   function render(data) {
     const assetVersion = data.settings.asset_version || '1';
 
@@ -139,9 +258,9 @@
 
     const statusLabel = { compete: 'Compete', host: 'Host', celebrate: 'Celebrate' };
     const cityGrid = document.getElementById('city-grid');
-    const cityCards = data.cities.map(city => {
+    const cityCards = data.cities.slice(0, 6).map(city => {
       const status = ['compete', 'host', 'celebrate'].includes((city.status || '').toLowerCase()) ? city.status.toLowerCase() : 'host';
-      const cityUrl = status === 'compete' ? data.links.compete : city.url || data.links.host || '';
+      const cityUrl = status === 'host' ? city.url || data.links.host || '' : data.links.compete;
       const linkClass = cityUrl ? '' : ' disabled-link';
       return `
         <article class="city-card">
@@ -156,6 +275,7 @@
         <div class="globe">◎</div><h3>Your city next?</h3><p>Bring HackerRivals to another city.</p><a class="city-action host${hostUrl ? '' : ' disabled-link'}" href="${hostUrl || '#'}" ${hostUrl ? '' : 'aria-disabled="true"'}>Host →</a>
       </article>`;
     cityGrid.querySelectorAll('.disabled-link').forEach(el => el.addEventListener('click', e => e.preventDefault()));
+    showUpcomingEvents(cityGrid);
 
     const sponsorRow = document.getElementById('sponsor-row');
     if (sponsorRow) {
@@ -211,7 +331,6 @@
   }
 
   async function loadStandings() {
-    const app = 'https://app.hackerrivals.com';
     try {
       const response = await fetch(app + '/api/public/leaderboards', {
         credentials: 'omit', signal: AbortSignal.timeout(10000)

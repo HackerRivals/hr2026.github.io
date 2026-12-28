@@ -11,13 +11,19 @@ This version is designed so a non programmer can maintain changing website conte
 ## What `site-config.txt` controls
 
 * external links
-* city names, countries, Compete / Host / Celebrate state and destination URLs
+* city names, countries, Compete / Host / Celebrate state and host links
 * leaderboard team names, members, points and cash totals
 * FAQ content
 * competition rules
 * Code of Conduct content
 * past sponsor names and logo paths
 * cache version for replaceable images
+
+## Around the world
+
+The homepage reads the app’s public events feed without credentials. The next six events replace the default city cards in order of planned start time. Countdowns update once per second and each card drops out at its scheduled start. The site refreshes the feed every minute and when the page becomes visible again. The original city cards fill unused positions and provide a fallback if the feed fails.
+
+Upcoming Gatherings link to the matching app event. Other events and the default Compete and Celebrate buttons open the event list. Keep venue names, addresses and RSVP links for both Underground and AGI out of public configuration, descriptions and images. The app shows these details only after sign-in.
 
 ## Replaceable images
 

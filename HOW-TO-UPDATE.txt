@@ -64,16 +64,29 @@ For example, change asset_version=2 to asset_version=3.
 
 D. CHANGE A CITY TO COMPETE, HOST OR CELEBRATE
 -----------------------------------------------
+Around the world automatically shows the next six events, soonest first.
+Each countdown ends at the planned start. The remaining events move left
+and the default cities fill any unused positions. The host card stays last.
+The page checks for changes every minute. If the feed is unavailable, all
+six default cities return until the next successful check.
+
+Use the app to set the event image. A centered 800 × 1200 pixel portrait
+works best. Event cards show Celebrate for Underground and Compete for
+AGI, Online and Arena. Gathering buttons open the relevant event page.
+
+To edit the default cards, follow these steps.
 Find the city's [CITY] section.
 Set status to exactly one of these words:
 compete
 host
 celebrate
 
-For compete, leave url= blank. All Compete buttons use the same event list
+For compete and celebrate, leave url= blank. Both buttons open the event list
 at https://app.hackerrivals.com/#events, set by compete= in [LINKS].
-Each entrant checks in there so the app can verify the team size.
-For host or celebrate, set url= to the destination page or form.
+Keep venue names, addresses and RSVP links for both Underground and AGI
+out of public files, descriptions and images. The app shows these details
+only after sign-in.
+For host, set url= to the destination page or form.
 
 Each city image is in content/city-images/.
 The fixed filenames are 01-city.jpg through 06-city.jpg.
