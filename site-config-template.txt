@@ -158,7 +158,7 @@ theme=light
 [FAQ 1]
 category=General
 question=What makes this different from a traditional hackathon?
-answer=HackerRivals brings the community together through three official formats. Arena is our 3-hour in-person competition built for a live audience. Online offers 1-hour hackathons, often standalone or used as Arena qualifiers. Gatherings bring local builders together for Underground networking events and small, in-person AGI app competitions.
+answer=HackerRivals brings the community together through three official formats. Arena is our 3-hour in-person competition built for a live audience. Online teams compete every week in 1-hour hackathons for global leaderboard points. Gatherings bring local builders together for Underground networking events and small, in-person AGI app competitions.
 
 [FAQ 2]
 category=Arena
@@ -173,8 +173,8 @@ answer=The audience votes during the event, helps choose the Whammy challenge an
 [FAQ 4]
 category=Arena
 anchor=qualify
-question=Who can enter Arena and how does the selection round work?
-answer=Teams of 2–5 people, including the captain, can enter Arena. Two weeks before the event, every team competes in an online challenge to earn a spot. For the largest Arena events, the selection round is a 1-hour Online hackathon. Qualifying teams advance to the 3-hour in-person competition, where each teammate must check in separately.
+question=How do we qualify for Arena?
+answer=Sign in, open Events and choose “Arena gates”. Each member of your team of 2–5 must pass the quiz and add a GitHub username in Profile. Your captain then submits a team pitch. The judges and organizer vote to select up to six teams with verified GitHub accounts. Apply early because selection can close before the posted deadline.
 
 [FAQ 5]
 category=Arena
@@ -243,7 +243,7 @@ text=Teams retain ownership of their IP and grant HackerRivals permission to sha
 
 [RULE 6]
 title=Selection and participation
-text=Arena has limited team spots, determined through online qualification two weeks before the event; for the largest Arena events, this is a 1-hour Online hackathon. Qualifying teams advance to the 3-hour Arena competition. Teams are selected by the HackerRivals committee, and there is no competitor registration fee.
+text=Arena selection is separate from the weekly Online hackathons. Each teammate must pass the Arena quiz and the captain must submit a team pitch. There is no competitor registration fee.
 
 [RULE 7]
 title=Equipment and internet
@@ -306,8 +306,8 @@ text=Violations can lead to warnings, disqualification, removal, loss of sponsor
 [FAQ 13]
 category=Online
 anchor=online-qualifiers
-question=Are the 1-hour online hackathons always qualifiers?
-answer=No. Some Online hackathons are standalone competitions. Others take place two weeks before an Arena event to decide who qualifies. Both require teams of 2–5 people to enter the listed Online event.
+question=Does an Online round qualify us for Arena?
+answer=No. Each weekly Online hackathon is a standalone competition. Your team earns points toward the global leaderboard. To compete in Arena, apply separately through Arena gates.
 
 [FAQ 14]
 category=Arena
