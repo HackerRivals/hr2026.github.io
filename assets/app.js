@@ -101,6 +101,21 @@
   }
 
   function setupModals() {
+    const terms = document.getElementById('rivalcoin-terms');
+    function showLinkedTerms() {
+      if (location.hash === '#rivalcoin-terms') terms.showModal();
+      else if (terms.open) terms.close();
+    }
+    window.addEventListener('hashchange', showLinkedTerms);
+    document.addEventListener('click', event => {
+      if (!event.target.closest('a[href="#rivalcoin-terms"]') || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      terms.showModal();
+    });
+    terms.addEventListener('close', () => {
+      if (location.hash === '#rivalcoin-terms') history.replaceState(null, '', location.pathname + location.search);
+    });
+    showLinkedTerms();
     document.querySelectorAll('[data-modal]').forEach(btn => {
       btn.addEventListener('click', () => document.getElementById(btn.dataset.modal)?.showModal());
     });

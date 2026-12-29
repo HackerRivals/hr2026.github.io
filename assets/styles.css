@@ -312,7 +312,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .section.spectator-section { padding-block: clamp(32px, 6vw, 78px) 0; }
 .spectator-section .section-heading { margin-bottom: 0; align-items: center; gap: 14px; }
 .spectator-section .section-heading h2 { font-size: clamp(27px, 4vw, 54px); text-wrap: balance; }
-.spectator-section button.text-link { min-height: 44px; white-space: normal; font-weight: 800; font-size: 14px; }
+.spectator-section button.text-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; white-space: normal; font-weight: 800; font-size: 14px; }
 .spectator-section button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .community-panel { max-width: var(--max); display: grid; grid-template-columns: 100px 1fr auto; align-items: center; gap: 28px; border: 1px solid rgba(23, 232, 109, .7); border-radius: 12px; background: linear-gradient(90deg, rgba(1, 71, 39, .62), rgba(3, 35, 29, .88)); padding: 30px; margin-top: 32px; margin-bottom: 78px; box-shadow: 0 0 40px rgba(23,232,109,.07); }
 .whatsapp-mark { width: 82px; height: 82px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: white; font-size: 40px; font-weight: 900; box-shadow: 0 0 30px rgba(23,232,109,.35); }
@@ -353,6 +353,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .site-footer { max-width: 100%; border-top: 1px solid var(--line); min-height: 180px; padding: 38px max(24px, calc((100vw - var(--max)) / 2)); display: grid; grid-template-columns: 240px 1fr auto; gap: 28px; align-items: center; background: #020a0f; }
 .footer-brand img { width: 200px; }
 .site-footer p { text-align: center; text-transform: uppercase; letter-spacing: .25em; font-size: 11px; color: #a6b9c0; }
+.footer-info { text-align: center; font-size: 14px; }
+.footer-info a, .terms-link, .spectator-note a, .faq-item a[href="#rivalcoin-terms"] { color: var(--cyan); text-underline-offset: 3px; }
+.terms-link { display: inline-block; margin-top: 12px; }
 .site-footer nav { display: flex; gap: 18px; }
 .modal { border: 0; padding: 0; background: transparent; color: white; width: min(820px, calc(100vw - 32px)); max-height: 86vh; }
 .modal::backdrop { background: rgba(0, 0, 0, .82); backdrop-filter: blur(8px); }
@@ -465,7 +468,15 @@ body:has(dialog[open]) { overflow: hidden; }
 .spectator-note { margin: -6px 0 16px; color: var(--muted); font-size: 14px; }
 .spectator-table .spectator-name { width: 46%; font-weight: 800; overflow-wrap: anywhere; }
 .spectator-table :is(th,td):nth-child(3) { text-align: right; }
-.spectator-table .spectator-return { font-weight: 900; color: var(--cyan); }
+.spectator-table .spectator-return { font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
+.rivalcoin { display: inline-block; flex: none; object-fit: contain; vertical-align: middle; }
+.spectator-return .rivalcoin { margin-right: 7px; }
+.coin-heading { display: flex; gap: 14px; align-items: center; margin-bottom: 20px; }
+.modal .modal-inner .coin-heading h2 { margin: 0; line-height: 1.1; text-wrap: balance; }
+#rivalcoin-terms { width: min(720px, calc(100vw - 28px)); }
+#rivalcoin-terms .eyebrow { margin: 0 0 5px; }
+#rivalcoin-terms .modal-rule h3 { color: var(--gold); }
+#rivalcoin-terms .modal-rule:last-child { padding-bottom: 0; }
 .spectator-table td span { display: none; }
 .leaderboard-pagination { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .leaderboard-pagination button { border: 1px solid var(--cyan); padding: 10px 14px; border-radius: 5px; background: transparent; font-weight: 700; min-height: 42px; color: var(--cyan); cursor: pointer; }
@@ -500,7 +511,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .spectator-table tbody tr { grid-template-columns: auto 1fr auto 1fr; gap: 4px 10px; }
   .spectator-table .spectator-name { grid-column: 2 / -1; }
   .spectator-table .spectator-events { grid-column: 2; }
-  .spectator-table .spectator-return { grid-column: 2 / -1; }
+  .spectator-table .spectator-return { grid-column: 2 / -1; white-space: normal; overflow-wrap: anywhere; }
   .spectator-table td span { display: inline; }
   .spectator-table tbody td:is(.spectator-events,.spectator-wins,.spectator-return) { text-align: left; font-size: .84rem; }
 }
@@ -510,6 +521,9 @@ body:has(dialog[open]) { overflow: hidden; }
   .standings-modal .modal-close { top: 8px; right: 10px; }
   .standings-modal input[type=search] { margin-bottom: 10px; padding: 9px; }
   .spectator-note { font-size: 13px; margin-bottom: 10px; }
+  .coin-heading { gap: 10px; margin-bottom: 14px; }
+  .coin-heading .rivalcoin { width: 40px; height: 40px; }
+  #rivalcoin-terms .coin-heading h2 { font-size: 21px; }
   .leaderboard-pagination { margin-top: 10px; gap: 6px; }
   .leaderboard-pagination p { font-size: 13px; }
 }

@@ -28,7 +28,9 @@ Upcoming Gatherings link to the matching app event. Other events and the default
 
 The homepage shows the top five teams. **View complete leaderboard** includes every registered team, even at zero points. Earlier team registrations win ties. Search by team or member and select a name or logo to open a profile card.
 
-**Spectators / Community** links to the spectator leaderboard above the WhatsApp invitation. It loads when opened and lists individuals by total virtual return, with earlier signups first on ties. Both full leaderboards show 10 rows per page with Next and Previous buttons.
+**Spectators / Community** links to the spectator leaderboard above the WhatsApp invitation. It loads when opened and lists individuals by total RivalCoins earned, with earlier signups first on ties. Both full leaderboards show 10 rows per page with Next and Previous buttons.
+
+The app, results emails, competition rules, FAQ and footer link to [RivalCoin terms and conditions](https://hackerrivals.com/#rivalcoin-terms). Keep the dialog ID stable when updating the text in `index.html`. The gold coin artwork in `assets/images/rivalcoin.webp` is shared with the app. Only team prize amounts use dollars.
 
 Card requests use the public API without credentials. Players manage optional details in **Profile → Public player card** in the app. Historical entries without linked accounts use the published names and team totals. Their logos live in `content/team-logos/` under the original numbered filenames.
 

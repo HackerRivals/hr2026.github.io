@@ -363,13 +363,13 @@ answer=Add your city, state or province and country to your profile to receive l
 category=Gatherings
 anchor=agi-phone
 question=Do I need a laptop for AGI?
-answer=No. AGI is designed for both competitors and spectators to take part with just a smartphone. Competitors can join a team, check in, pitch and build an app. Spectators can try the apps and vote by investing virtual funds in their favorite teams.
+answer=No. AGI is designed for both competitors and spectators to take part with just a smartphone. Competitors can join a team, check in, pitch and build an app. Spectators can try the apps and vote by investing RivalCoins in their favorite teams.
 
 [FAQ 20]
 category=Gatherings
 anchor=agi-agenda
 question=What happens at a Gathering AGI event, step by step?
-answer=Use the first 30 minutes to form or join a team of 2–5 people. Each teammate checks in for that event. Teams then have 15 minutes to work out their pitch and 5 minutes each to share it with the room. Each team gets its own GitHub repository, automatically assigned and managed by HackerRivals, and 30 minutes to build an app. Everyone can then try the apps. Spectators have a final 5 minutes to vote by investing virtual funds in their favorite teams.
+answer=Use the first 30 minutes to form or join a team of 2–5 people. Each teammate checks in for that event. Teams then have 15 minutes to work out their pitch and 5 minutes each to share it with the room. Each team gets its own GitHub repository, automatically assigned and managed by HackerRivals, and 30 minutes to build an app. Everyone can then try the apps. Spectators have a final 5 minutes to vote by investing RivalCoins in their favorite teams.
 
 [FAQ 21]
 category=Gatherings
@@ -377,15 +377,21 @@ anchor=agi-timing
 question=When does AGI start and how do I follow the time?
 answer=The listed time is the planned start. A judge starts the event when the room is ready. Everyone sees the same countdown for discussion, each team’s pitch, coding and final investments. Any assigned judge can start, pause, resume, stop or reset it. The master admin can adjust each countdown’s duration. The default limit is 10 teams.
 
+[FAQ 26]
+category=Gatherings
+anchor=agi-investments
+question=How do spectators use RivalCoins?
+answer=Choose “Enter as Spectator” and look for “RivalCoin investments”. You can split your event budget across teams during coding and change your picks until final investments close. The default budget is 200,000 RivalCoins. At the usual 5× rate, putting 10,000 RivalCoins on the winning team earns you 50,000 RivalCoins. The spectator leaderboard counts your earnings across events. RivalCoins have no cash value. <a href="#rivalcoin-terms" aria-haspopup="dialog">Read the RivalCoin terms and conditions</a>.
+
 [FAQ 22]
 category=Gatherings
 anchor=agi-judging
 question=How do teams earn leaderboard points at AGI?
-answer=Judges’ scores count for two-thirds of the result. Spectators cast the audience vote through their virtual investments, which count for the remaining one-third. Once final investments close and every judge has scored, everyone sees “And the winner is…” A judge selects “Reveal winner” to announce the results. HackerRivals automatically awards leaderboard points based on the final rankings.
+answer=Judges’ scores count for two-thirds of the result. Spectators decide the remaining one-third by investing RivalCoins in teams. Once final investments close and every judge has scored, everyone sees “And the winner is…” A judge selects “Reveal winner” to announce the results. HackerRivals automatically awards leaderboard points based on the final rankings.
 
 [RULE 12]
 title=Gathering AGI
-text=Build in the GitHub repository assigned to your team and follow the shared countdown. Once coding ends, everyone can try the apps. Judges’ scores count for two-thirds of the result and spectator investments count for one-third. Judges must all submit their scores before a judge reveals the winner and the leaderboard updates.
+text=Build in the GitHub repository assigned to your team and follow the shared countdown. Once coding ends, everyone can try the apps. Judges’ scores count for two-thirds of the result and spectator RivalCoin investments count for one-third. Judges must all submit their scores before a judge reveals the winner and the leaderboard updates.
 
 [FAQ 23]
 category=General

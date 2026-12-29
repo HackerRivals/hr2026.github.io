@@ -44,7 +44,9 @@ Search by team or player name. Click a team logo, team name or player name
 to open a card. Click the card to see its other side.
 
 Under Spectators / Community, choose View spectator leaderboard to see
-individuals ranked by total virtual return, then by earliest signup.
+individuals ranked by total RivalCoins earned, then by earliest signup.
+Edit the RivalCoin terms in index.html. Keep the #rivalcoin-terms link
+working for the app and result emails. The image is assets/images/rivalcoin.webp.
 Use Next and Previous to browse either leaderboard 10 rows at a time.
 
 Captains manage team names and logos under Teams in the app. Players can

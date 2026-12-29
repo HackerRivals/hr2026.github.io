@@ -114,7 +114,7 @@ import { boardLogoUrl, escapeHtml, imageBadge, installCards, prize, standingsCar
       <td class="spectator-name">${escapeHtml(person.name)}</td>
       <td class="spectator-events">${person.events}<span> ${person.events === 1 ? 'event' : 'events'}</span></td>
       <td class="spectator-wins">${person.wins}<span> ${person.wins === 1 ? 'win' : 'wins'}</span></td>
-      <td class="spectator-return">${prize(person.virtualReturn)}<span> virtual return</span></td>
+      <td class="spectator-return"><img class="rivalcoin" src="assets/images/rivalcoin.webp" width="22" height="22" alt="">${person.virtualReturn.toLocaleString('en-CA')}<span> ${person.virtualReturn === 1 ? 'RivalCoin' : 'RivalCoins'}</span></td>
     </tr>`;
     renderPages(rows, spectators, 'spectator', spectatorRow, (person, matches) => matches(person.name));
   }
