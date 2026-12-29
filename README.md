@@ -26,7 +26,9 @@ Upcoming Gatherings link to the matching app event. Other events and the default
 
 ## Leaderboard and profiles
 
-The homepage reads the public standings from the app and shows the top five teams. **View complete leaderboard** shows all ranked teams in groups of 20. Search by team or member. Team names, logos and member names open flippable profile cards.
+The homepage shows the top five teams. **View complete leaderboard** includes every registered team, even at zero points. Earlier team registrations win ties. Search by team or member and select a name or logo to open a profile card.
+
+**Spectators / Community** links to the spectator leaderboard above the WhatsApp invitation. It loads when opened and lists individuals by total virtual return, with earlier signups first on ties. Both full leaderboards show 10 rows per page with Next and Previous buttons.
 
 Card requests use the public API without credentials. Players manage optional details in **Profile → Public player card** in the app. Historical entries without linked accounts use the published names and team totals. Their logos live in `content/team-logos/` under the original numbered filenames.
 

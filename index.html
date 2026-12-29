@@ -7,7 +7,7 @@
   <meta name="description" content="Discover HackerRivals Arena, Online and Gatherings, including Underground networking and AGI competitions over food and drinks. Build, compete and earn leaderboard recognition.">
   <title>HackerRivals | Real People. Real Ideas. Real Impact.</title>
   <link rel="icon" type="image/png" href="assets/images/favicon.png?v=1">
-  <link rel="stylesheet" href="assets/styles.css?v=standings-1">
+  <link rel="stylesheet" href="assets/styles.css?v=standings-2">
   <link rel="stylesheet" href="assets/cards.css?v=standings-1">
 </head>
 <body>
@@ -199,6 +199,13 @@
       </section>
     </section>
 
+    <section class="section spectator-section" id="spectators" aria-labelledby="spectators-title">
+      <div class="section-heading split-heading">
+        <h2 id="spectators-title">Spectators / <span>Community</span></h2>
+        <button class="text-link" id="spectator-leaderboard-link" type="button" data-modal="spectator-leaderboard-modal" aria-haspopup="dialog">View spectator leaderboard →</button>
+      </div>
+    </section>
+
     <section class="section community-panel" id="community">
       <div class="whatsapp-mark" aria-hidden="true">☎</div>
       <div class="community-copy">
@@ -249,7 +256,7 @@
 <article class="team-profile"><img src="content/team-profiles/rohan-CTi78fe2.webp" alt="Rohan Dani" loading="lazy"><h3>Rohan Dani</h3><p class="team-role">Entertainment</p><p>Curating engaging activities and entertainment to keep the energy high throughout the event.</p></article>
 <article class="team-profile"><img src="content/team-profiles/wanes-ABn5jQgf.webp" alt="Wanes Tutunjian" loading="lazy"><h3>Wanes Tutunjian</h3><p class="team-role">Team Operations</p><p>Jumping in wherever needed, supporting event logistics, contestant coordination, and behind-the-scenes problem-solving to keep everything running smoothly.</p></article>
 <article class="team-profile"><img src="content/team-profiles/join-BfYkcbS8.webp" alt="Could be You" loading="lazy"><h3>Could be You</h3><p class="team-role">Join Our Team</p><p>Join our team and help create amazing gaming experiences!</p><a class="btn btn-primary" href="https://tally.so/r/mOvb6Y" target="_blank" rel="noopener noreferrer">Join Us ↗</a></article></div></div></dialog>
-  <dialog class="modal wide-modal" id="complete-leaderboard-modal" aria-labelledby="complete-leaderboard-title">
+  <dialog class="modal wide-modal standings-modal" id="complete-leaderboard-modal" aria-labelledby="complete-leaderboard-title">
     <div class="modal-inner">
       <button class="modal-close" type="button" aria-label="Close leaderboard">×</button>
       <h2 id="complete-leaderboard-title">Complete leaderboard</h2>
@@ -267,6 +274,25 @@
       </div>
     </div>
   </dialog>
+  <dialog class="modal wide-modal standings-modal" id="spectator-leaderboard-modal" aria-labelledby="spectator-leaderboard-title">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" aria-label="Close spectator leaderboard">×</button>
+      <h2 id="spectator-leaderboard-title">Spectator leaderboard</h2>
+      <p class="spectator-note">All community members are ranked by virtual return. Earlier signups win ties.</p>
+      <input id="spectator-search" type="search" aria-label="Search by spectator name" placeholder="Search spectators…" autocomplete="off" disabled>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Spectator standings">
+        <table class="leaderboard-table spectator-table" aria-labelledby="spectator-leaderboard-title">
+          <thead><tr><th aria-label="Rank">#</th><th>Spectator</th><th>Events</th><th>Wins</th><th>Virtual return</th></tr></thead>
+          <tbody id="spectator-leaderboard-rows"><tr><td colspan="5">Loading spectators…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="leaderboard-pagination">
+        <button type="button" id="spectators-previous" disabled>← Previous</button>
+        <p id="spectators-page-status" role="status"></p>
+        <button type="button" id="spectators-next" disabled>Next →</button>
+      </div>
+    </div>
+  </dialog>
   <dialog class="modal" id="standings-profile" aria-label="Profile">
     <div class="profile-toolbar">
       <button type="button" class="text-link" data-action="board-team" hidden>← Team profile</button>
@@ -276,8 +302,8 @@
   </dialog>
   <dialog class="modal form-modal" id="form-modal" aria-labelledby="form-title"><div class="modal-inner"><button class="modal-close" type="button" aria-label="Close form">×</button><h2 id="form-title">Get involved</h2><p class="form-fallback">Having trouble? <button id="form-reload" type="button">Reload the form</button></p><iframe id="tally-frame" title="Get involved form" src="about:blank"></iframe></div></dialog>
 
-  <script type="module" src="assets/site-overlays.js?v=standings-1"></script>
+  <script type="module" src="assets/site-overlays.js?v=standings-2"></script>
   <script src="assets/mobile-layout.js?v=event-scenes-2"></script>
-  <script type="module" src="assets/app.js?v=standings-1"></script>
+  <script type="module" src="assets/app.js?v=standings-2"></script>
 </body>
 </html>

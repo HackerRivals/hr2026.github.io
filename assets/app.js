@@ -330,13 +330,22 @@
     document.getElementById('conduct-content').innerHTML = renderSections(data.conduct, 'Add CONDUCT sections to site-config.txt.');
   }
 
-  async function loadStandings() {
+  async function loadStandings(view) {
+    const audience = view === 'spectators';
     try {
-      const response = await fetch(app + '/api/public/leaderboards', {
+      const response = await fetch(app + '/api/public/leaderboards?view=' + view, {
         credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(10000)
       });
       if (!response.ok) throw new Error('Standings unavailable');
-      const { teams } = await response.json();
+      const { teams, spectators } = await response.json();
+      if (audience) {
+        for (const {position, name, events, wins, virtualReturn} of spectators) {
+          if (!Number.isSafeInteger(position) || typeof name !== 'string' || !Number.isSafeInteger(events) ||
+              !Number.isSafeInteger(wins) || !Number.isFinite(virtualReturn)) throw new Error('Invalid spectator standings');
+        }
+        window.HackerRivalsUI.renderSpectators(spectators);
+        return;
+      }
       for (const {position, name, members, points, cash} of teams) {
         if (!Number.isSafeInteger(position) || !Number.isSafeInteger(points) || !Number.isFinite(cash) ||
             typeof name !== 'string' || !Array.isArray(members) || !members.every(member => typeof member === 'string')) {
@@ -345,15 +354,17 @@
       }
       window.HackerRivalsUI.renderLeaderboard(teams, app);
     } catch {
-      for (const id of ['leaderboard-rows', 'complete-leaderboard-rows']) {
+      const tables = audience ? ['spectator-leaderboard-rows'] : ['leaderboard-rows', 'complete-leaderboard-rows'];
+      for (const id of tables) {
         const cell = document.getElementById(id);
         cell.innerHTML = '<tr><td colspan="5">Standings temporarily unavailable. <button class="text-link" type="button">Retry</button></td></tr>';
-        cell.querySelector('button').onclick = loadStandings;
+        cell.querySelector('button').onclick = () => loadStandings(view);
       }
     }
   }
 
-  void loadStandings();
+  void loadStandings('teams');
+  document.getElementById('spectator-leaderboard-link').addEventListener('click', () => loadStandings('spectators'), {once:true});
   setupNavigation();
   setupModals();
 

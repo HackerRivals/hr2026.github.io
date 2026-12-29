@@ -43,7 +43,7 @@ import { boardLogoUrl, escapeHtml, imageBadge, installCards, prize, standingsCar
   formDialog.addEventListener('close', () => document.getElementById('tally-frame').src = 'about:blank');
 
   const assets = 'assets/images/';
-  const pageSize = 20;
+  const pageSize = 10;
   installCards(assets);
 
   function row({team, index, app}) {
@@ -61,10 +61,6 @@ import { boardLogoUrl, escapeHtml, imageBadge, installCards, prize, standingsCar
   }
 
   function renderLeaderboard(teams, app) {
-    const search = document.getElementById('team-search');
-    const previous = document.getElementById('teams-previous');
-    const next = document.getElementById('teams-next');
-    const status = document.getElementById('teams-page-status');
     const home = document.getElementById('leaderboard-rows');
     const complete = document.getElementById('complete-leaderboard-rows');
     const profile = document.getElementById('standings-profile');
@@ -72,7 +68,6 @@ import { boardLogoUrl, escapeHtml, imageBadge, installCards, prize, standingsCar
     const teamLink = profile.querySelector('[data-action="board-team"]');
     const ordered = [...teams].sort((a,b) => a.position - b.position)
       .map((team, index) => ({team, index, app}));
-    let page = 0;
     let selection = 0;
 
     async function openProfile(event) {
@@ -109,17 +104,39 @@ import { boardLogoUrl, escapeHtml, imageBadge, installCards, prize, standingsCar
     }, true);
 
     home.innerHTML = ordered.length ? ordered.slice(0,5).map(row).join('') : '<tr><td colspan="5">No teams yet.</td></tr>';
+    renderPages(complete, ordered, 'team', row, ({team}, matches) => matches(team.name) || team.members.some(matches));
+  }
+
+  function renderSpectators(spectators) {
+    const rows = document.getElementById('spectator-leaderboard-rows');
+    const spectatorRow = person => `<tr>
+      <td class="rank">${person.position}</td>
+      <td class="spectator-name">${escapeHtml(person.name)}</td>
+      <td class="spectator-events">${person.events}<span> ${person.events === 1 ? 'event' : 'events'}</span></td>
+      <td class="spectator-wins">${person.wins}<span> ${person.wins === 1 ? 'win' : 'wins'}</span></td>
+      <td class="spectator-return">${prize(person.virtualReturn)}<span> virtual return</span></td>
+    </tr>`;
+    renderPages(rows, spectators, 'spectator', spectatorRow, (person, matches) => matches(person.name));
+  }
+
+  function renderPages(rows, entries, type, renderRow, matchRow) {
+    const search = document.getElementById(type + '-search');
+    const previous = document.getElementById(type + 's-previous');
+    const next = document.getElementById(type + 's-next');
+    const status = document.getElementById(type + 's-page-status');
+    let page = 0;
     function update() {
       const query = search.value.trim().toLocaleLowerCase();
       const matches = value => value.toLocaleLowerCase().includes(query);
-      const filtered = ordered.filter(({team}) => !query || matches(team.name) || team.members.some(matches));
+      const filtered = query ? entries.filter(entry => matchRow(entry, matches)) : entries;
       const count = filtered.length;
       const pages = Math.ceil(count / pageSize);
       const start = page * pageSize;
-      complete.innerHTML = count ? filtered.slice(start, start + pageSize).map(row).join('')
-        : `<tr><td colspan="5" class="empty-state">${query ? 'No matching teams or members.' : 'No teams yet.'}</td></tr>`;
-      complete.closest('.table-wrap').scrollTop = 0;
-      const range = count > 1 ? `${start+1}–${Math.min(start + pageSize, count)} of ${count} teams` : count === 1 ? '1 team' : '0 teams';
+      const empty = query ? (type === 'team' ? 'No matching teams or members.' : 'No matching spectators.') : `No ${type}s yet.`;
+      rows.innerHTML = count ? filtered.slice(start, start + pageSize).map(renderRow).join('')
+        : `<tr><td colspan="5" class="empty-state">${empty}</td></tr>`;
+      rows.closest('.table-wrap').scrollTop = 0;
+      const range = count > 1 ? `${start+1}–${Math.min(start + pageSize, count)} of ${count} ${type}s` : count === 1 ? '1 ' + type : '0 ' + type + 's';
       status.textContent = pages > 1 ? `${range} · Page ${page+1} of ${pages}` : range;
       previous.hidden = next.hidden = pages <= 1;
       previous.disabled = page === 0;
@@ -132,5 +149,5 @@ import { boardLogoUrl, escapeHtml, imageBadge, installCards, prize, standingsCar
     update();
   }
 
-  window.HackerRivalsUI = { updateLinks, renderLeaderboard };
+  window.HackerRivalsUI = { updateLinks, renderLeaderboard, renderSpectators };
 })();

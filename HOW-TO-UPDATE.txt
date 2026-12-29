@@ -37,10 +37,15 @@ If a link is left blank in the clean template, the website disables that button 
 
 C. UPDATE THE LEADERBOARD
 -------------------------
-The app supplies published standings automatically. The homepage shows five
-teams. Choose View complete leaderboard to see all teams, 20 at a time.
+The app supplies standings automatically. The homepage shows the top five
+teams. Choose View complete leaderboard to see all registered teams,
+including those with zero points. Earlier registrations win ties.
 Search by team or player name. Click a team logo, team name or player name
 to open a card. Click the card to see its other side.
+
+Under Spectators / Community, choose View spectator leaderboard to see
+individuals ranked by total virtual return, then by earliest signup.
+Use Next and Previous to browse either leaderboard 10 rows at a time.
 
 Captains manage team names and logos under Teams in the app. Players can
 choose which optional details appear for visitors under Profile > Public
