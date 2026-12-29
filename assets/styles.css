@@ -509,9 +509,10 @@ body:has(dialog[open]) { overflow: hidden; }
 .standings-modal .table-wrap:focus-visible { outline: 2px solid var(--cyan); }
 .standings-modal input[type=search] { box-sizing: border-box; width: 100%; padding: 12px; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 6px; background: #020b10; color: white; font: inherit; }
 .spectator-note { margin: -6px 0 16px; color: var(--muted); font-size: 14px; }
-.spectator-table .spectator-name { width: 46%; font-weight: 800; overflow-wrap: anywhere; }
+.spectator-table .spectator-name { font-weight: 800; overflow-wrap: anywhere; }
 .spectator-table :is(th,td):nth-child(3) { text-align: right; }
-.spectator-table .spectator-wins { font-weight: 900; color: var(--cyan); font-variant-numeric: tabular-nums; }
+.spectator-table .spectator-points { font-weight: 900; color: var(--cyan); font-variant-numeric: tabular-nums; }
+.spectator-table .spectator-wins small { display: block; color: var(--muted); margin-top: 3px; font-size: .8rem; }
 .spectator-table .spectator-return { font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
 .rivalcoin { display: inline-block; flex: none; object-fit: contain; vertical-align: middle; }
 .spectator-return .rivalcoin { margin-right: 7px; }
@@ -555,12 +556,13 @@ body:has(dialog[open]) { overflow: hidden; }
   .leaderboard-table .points { font-size: .95rem; margin-bottom: 18px; }
   .leaderboard-table .points::after { content: " pts"; font-size: .74rem; }
   .leaderboard-table .cash { font-size: .8rem; margin-top: 21px; }
-  .spectator-table tbody tr { grid-template-columns: auto 1fr auto 1fr; gap: 4px 10px; }
-  .spectator-table .spectator-name { grid-column: 2 / -1; }
-  .spectator-table .spectator-wins { grid-column: 2; }
-  .spectator-table .spectator-return { grid-column: 2 / -1; white-space: normal; overflow-wrap: anywhere; }
+  .spectator-table tbody tr { grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 10px; }
+  .spectator-table .spectator-name { grid-column: 2; }
+  .spectator-table .spectator-wins { grid-area: 2 / 2 / 3 / -1; }
+  .spectator-table .spectator-events { grid-area: 2 / 3; align-self: start; }
+  .spectator-table tbody td.spectator-return:last-child { grid-column: 2 / -1; white-space: normal; overflow-wrap: anywhere; text-align: left; }
   .spectator-table td span { display: inline; }
-  .spectator-table tbody td:is(.spectator-events,.spectator-wins,.spectator-return) { text-align: left; font-size: .84rem; }
+  .spectator-table tbody td:is(.spectator-points,.spectator-events,.spectator-wins,.spectator-return) { font-size: .84rem; }
 }
 @media (max-width: 560px), (max-height: 520px) {
   .standings-modal .modal-inner { padding: 14px; }

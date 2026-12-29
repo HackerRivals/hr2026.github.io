@@ -451,9 +451,10 @@
       if (!response.ok) throw new Error('Standings unavailable');
       const { teams, spectators } = await response.json();
       if (audience) {
-        for (const {position, name, events, wins, balance, virtualReturn} of spectators) {
-          if (!Number.isSafeInteger(position) || typeof name !== 'string' || !Number.isSafeInteger(events) ||
-              !Number.isSafeInteger(wins) || !Number.isFinite(balance ?? virtualReturn)) throw new Error('Invalid spectator standings');
+        for (const {position, name, events, wins, winPoints, winsByFormat, balance, virtualReturn} of spectators) {
+          const counts = [position, events, wins, winPoints, winsByFormat?.online, winsByFormat?.gatherings, winsByFormat?.arena];
+          if (typeof name !== 'string' || !counts.every(value => Number.isSafeInteger(value) && value >= 0) ||
+              !Number.isFinite(balance ?? virtualReturn)) throw new Error('Invalid spectator standings');
         }
         window.HackerRivalsUI.renderSpectators(spectators);
         return;
@@ -469,7 +470,7 @@
       const tables = audience ? ['spectator-leaderboard-rows'] : ['leaderboard-rows', 'complete-leaderboard-rows'];
       for (const id of tables) {
         const cell = document.getElementById(id);
-        cell.innerHTML = '<tr><td colspan="5">Standings temporarily unavailable. <button class="text-link" type="button">Retry</button></td></tr>';
+        cell.innerHTML = `<tr><td colspan="${cell.closest('table').tHead.rows[0].cells.length}">Standings temporarily unavailable. <button class="text-link" type="button">Retry</button></td></tr>`;
         cell.querySelector('button').onclick = () => loadStandings(view);
       }
     }

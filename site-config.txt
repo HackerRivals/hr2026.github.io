@@ -219,7 +219,7 @@ answer=Scan the QR code for each round and sign in as a spectator. You have one 
 category=Arena
 anchor=arena-investments
 question=When can I back an Arena team with RivalCoins?
-answer=Enter the Arena as a spectator to collect 5,000 RivalCoins. From Round 1 until the Round 2 vote closes, back teams under “RivalCoin investments” and choose “Save Investments”. In the final you can only move coins already on the two finalists. At the default 5× rate, a final stake of 10,000 on the winner returns 50,000 RivalCoins, including your stake.
+answer=Enter the Arena as a spectator to collect 5,000 RivalCoins. From Round 1 until the Round 2 vote closes, back teams under “RivalCoin investments” and choose “Save Investments”. When the top two are announced, your stakes on either finalist stay in play at 5× by default. You can move those coins between the two teams. New bets pay 1.3×. Only coins on the eventual winner pay out.
 
 [FAQ 12]
 category=Arena
@@ -232,7 +232,7 @@ answer=Judges’ rankings count for two-thirds of the score and spectator picks 
 category=Arena
 anchor=arena-final-picks
 question=Can I change my Arena bets for the final?
-answer=Yes, if you backed either finalist. Open the event page or scan the final QR code. From the top-two announcement until voting closes, you can move your combined stake between the finalists. If you had 3,000 on one and 1,000 on the other, you can divide those 4,000 however you like. You can’t add coins or move stakes from eliminated teams. Only your final stake on the winner earns a payout and a win.
+answer=Yes. Open the event page or scan the final QR code. Your combined stake on both finalists stays committed, but you can move it between them until voting closes and keep the 5× rate. Bets on eliminated teams are lost. Anyone can add new bets at 1.3×, even if they missed Round 2. If you finish with 1,000 early coins and 1,000 new coins on the winner, you get 5,000 plus 1,300 back. Reaching the final alone pays nothing.
 
 [FAQ 13]
 category=Online
@@ -294,13 +294,25 @@ answer=Yes. You start with 200,000 RivalCoins once, when you create your account
 category=General
 anchor=rivalcoin-payouts
 question=How do bets and payouts change my RivalCoin balance?
-answer=You can split whole RivalCoins across teams. Saved picks reserve those coins until the result, so you can’t use them twice. Your payout includes your winning stake. Stakes on other teams are lost. The default payouts are 1.5× for Online, 3× for Gatherings AGI and 5× for Arena. Check the multiplier in the event before saving your picks.
+answer=You can split whole RivalCoins across teams. Saved picks reserve those coins until the result, so you can’t use them twice. Payouts include the winning stake. You lose stakes on other teams. By default, bets on the winner pay 1.5× for Online and 3× for Gatherings AGI. In Arena, bets carried into the final pay 5× on the winner and new final bets pay 1.3× on the winner. Check the displayed rates before saving.
 
 [FAQ 24]
 category=General
 anchor=spectator-leaderboard
-question=How do I earn a win on the spectator leaderboard?
-answer=Back the winning team with at least one RivalCoin. Everyone who does earns one win for that competition, even if their other bets leave them down overall. The leaderboard ranks you by wins, then by total RivalCoin balance, including coins reserved for pending picks. If both are tied, the earlier signup ranks higher.
+question=How do wins count on the spectator leaderboard?
+answer=You earn a win if you put more RivalCoins on the winning team than on any other single team. A tie for your largest bet still pays out on the winner but earns no win. Each Online win earns 1 point, each Gatherings AGI win earns 5 and each Arena win earns 10. The leaderboard ranks you by total points, then by RivalCoin balance including reserved coins, then by earliest signup.
+
+[FAQ 28]
+category=Arena
+anchor=arena-win
+question=Which bets count towards an Arena win?
+answer=We add up what you have on each finalist after your last changes, including both carried and new bets. We compare those totals with your stakes on each eliminated team. If you have 2,000 on the winner and 2,000 on an eliminated team, you get your payout but no win. If the winner is your single largest bet, you also earn 10 points.
+
+[FAQ 27]
+category=General
+anchor=practice-rivalcoins
+question=Do practice bets affect my RivalCoin balance or leaderboard rank?
+answer=No. Online, Gatherings AGI and Arena practice use separate practice wallets. You can try the voting and payout rules, including changing your Arena final bets. All practice coins, wins and points stay in the rehearsal.
 
 [FAQ 21]
 category=Gatherings
@@ -367,7 +379,11 @@ text=Spectators may back eligible teams with RivalCoins after the challenge reve
 
 [RULE 14]
 title=Arena spectator investments
-text=Round 2 voting closes new bets. During the final, spectators who backed one or both finalists may redistribute the combined amount on those teams until final voting closes. Stakes on eliminated teams stay locked. Only the final amount on the winner pays out at the event’s multiplier. Picking a finalist alone earns no win or payout.
+text=There is no payout when the top two advance. The total staked on both finalists stays committed, and spectators can move it between those teams until the final vote closes. Bets on eliminated teams are lost. Any spectator can add new bets during the final. Only stakes on the winning team pay out, at 5× by default for coins carried into the final and 1.3× for new bets.
+
+[RULE 15]
+title=Spectator leaderboard
+text=You earn a win when your stake on the winner exceeds your stake on every other team. In Arena, we combine carried and new bets per finalist after your last changes and also count stakes on eliminated teams. A tie for your largest bet earns no win. Your payout on the winner still applies. A win earns 1 point for Online, 5 for Gatherings AGI or 10 for Arena. Ties on points go to the higher RivalCoin balance, then the earlier signup. Practice results stay out of your live wallet and standings.
 
 # ------------------------------------------------
 # CODE OF CONDUCT

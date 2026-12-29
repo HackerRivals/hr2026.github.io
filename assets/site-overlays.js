@@ -116,10 +116,12 @@ import { boardLogoUrl, escapeHtml, imageBadge, installCards, prize, standingsCar
     const rows = document.getElementById('spectator-leaderboard-rows');
     const spectatorRow = person => {
       const balance = person.balance ?? person.virtualReturn;
+      const {online, gatherings, arena} = person.winsByFormat;
       return `<tr>
         <td class="rank">${person.position}</td>
         <td class="spectator-name">${escapeHtml(person.name)}</td>
-        <td class="spectator-wins">${person.wins}<span> ${person.wins === 1 ? 'win' : 'wins'}</span></td>
+        <td class="spectator-points">${person.winPoints.toLocaleString('en-CA')}<span> ${person.winPoints === 1 ? 'point' : 'points'}</span></td>
+        <td class="spectator-wins">${person.wins}<span> ${person.wins === 1 ? 'win' : 'wins'}</span><small>Online ${online} · AGI ${gatherings} · Arena ${arena}</small></td>
         <td class="spectator-events">${person.events}<span> ${person.events === 1 ? 'event' : 'events'}</span></td>
         <td class="spectator-return"><img class="rivalcoin" src="assets/images/rivalcoin.webp" width="22" height="22" alt="">${balance.toLocaleString('en-CA')}<span> ${balance === 1 ? 'RivalCoin' : 'RivalCoins'}</span></td>
       </tr>`;
@@ -142,7 +144,7 @@ import { boardLogoUrl, escapeHtml, imageBadge, installCards, prize, standingsCar
       const start = page * pageSize;
       const empty = query ? (type === 'team' ? 'No matching teams or members.' : 'No matching spectators.') : `No ${type}s yet.`;
       rows.innerHTML = count ? filtered.slice(start, start + pageSize).map(renderRow).join('')
-        : `<tr><td colspan="5" class="empty-state">${empty}</td></tr>`;
+        : `<tr><td colspan="${rows.closest('table').tHead.rows[0].cells.length}" class="empty-state">${empty}</td></tr>`;
       rows.closest('.table-wrap').scrollTop = 0;
       const range = count > 1 ? `${start+1}–${Math.min(start + pageSize, count)} of ${count} ${type}s` : count === 1 ? '1 ' + type : '0 ' + type + 's';
       status.textContent = pages > 1 ? `${range} · Page ${page+1} of ${pages}` : range;

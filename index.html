@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon-64.png">
   <link rel="preload" as="image" href="assets/images/hero-stage-currencies.webp" fetchpriority="high">
   <link rel="preconnect" href="https://app.hackerrivals.com" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css?v=wallet-1">
+  <link rel="stylesheet" href="assets/styles.css?v=win-points-1">
   <link rel="modulepreload" href="assets/card-frame.js?v=standings-1">
   <link rel="stylesheet" href="assets/cards.css?v=standings-1">
 </head>
@@ -199,7 +199,7 @@
           <li><h3>The Whammy</h3>Spectators <a href="#faq-arena-voting" data-faq-link>scan a QR code</a> to choose a surprise twist. A judge reveals it to every team at once.</li>
           <li><h3>Build backstage</h3>Head to the <a href="#faq-arrival" data-faq-link>build room</a> and work the Whammy into your prototype before Round 2.</li>
           <li><h3>Face elimination</h3>Show your prototype in action. Judges’ rankings and spectators’ <a href="#faq-arena-investments" data-faq-link>RivalCoin picks</a> send two teams to the final.</li>
-          <li><h3>The final</h3>Demo your finished solution. Spectators can <a href="#faq-arena-final-picks" data-faq-link>shift their stakes</a> between finalists before a judge <a href="#faq-final" data-faq-link>announces the winner</a>.</li>
+          <li><h3>The final</h3>Demo your finished solution. Spectators can <a href="#faq-arena-final-picks" data-faq-link>place new bets or move coins between finalists</a> before a judge <a href="#faq-final" data-faq-link>announces the winner</a>.</li>
         </ol>
       </section>
     </section>
@@ -275,15 +275,20 @@
         </section>
         <section class="modal-rule">
           <h3>Picks and payouts</h3>
-          <p>Saved picks reserve coins until the result. The default payouts are 1.5× for Online, 3× for Gatherings AGI and 5× for Arena. The event’s displayed rate applies to your full winning stake and includes that stake in the payout. You lose coins placed on other teams. Everyone who backs the winner gets one win, even if they lose coins overall.</p>
+          <p>Saved picks reserve coins until the result. The default payouts are 1.5× for Online and 3× for Gatherings AGI. The displayed rate applies to your full winning stake and includes that stake in the payout. You lose the coins on unsuccessful bets.</p>
         </section>
         <section class="modal-rule">
           <h3>Voting weight</h3>
           <p>Online picks never change team placements. Each spectator’s bets count at full weight up to 2,000 RivalCoins for Gatherings AGI and 5,000 for Arena. Larger totals scale down proportionally for voting only.</p>
         </section>
         <section class="modal-rule">
-          <h3>Arena finals</h3>
-          <p>The Whammy vote is free. Once Round 2 voting closes, you can only move your existing stake on the finalists between those two teams. Coins on eliminated teams stay locked. Only your final stake on the winner earns a payout and a win.</p>
+          <h3>Arena bets</h3>
+          <p>Each spectator gets one free Whammy vote. There is no payout when the top two advance. Stakes on eliminated teams are lost. Your combined stake on the finalists stays committed, but you can move it between them until voting closes. Any spectator can add new bets during the final. Only bets on the winner pay out, at 5× by default for coins carried into the final and 1.3× for new bets.</p>
+        </section>
+        <section class="modal-rule">
+          <h3>Spectator standings</h3>
+          <p>You earn a win if you stake more on the winner than on any other single team. A tie for your largest bet earns no win, but your payout on the winner still applies. In Arena, we combine carried and new bets per finalist after your last changes and also count stakes on eliminated teams.</p>
+          <p>A win earns 1 point for Online, 5 for Gatherings AGI or 10 for Arena. Ties on points go to the higher RivalCoin balance including reserved coins, then the earlier signup. Practice uses a separate wallet and never affects live balances or standings.</p>
         </section>
         <section class="modal-rule">
           <h3>About the name</h3>
@@ -329,12 +334,12 @@
     <div class="modal-inner">
       <button class="modal-close" type="button" aria-label="Close spectator leaderboard">×</button>
       <div class="coin-heading"><img loading="lazy" src="assets/images/rivalcoin.webp" class="rivalcoin" width="54" height="54" alt=""><h2 id="spectator-leaderboard-title">Spectator leaderboard</h2></div>
-      <p class="spectator-note">Most wins first, then highest balance, then earliest signup. Balances include reserved coins. RivalCoins have no cash value. <a href="#rivalcoin-terms" aria-haspopup="dialog">Terms and conditions</a></p>
+      <p class="spectator-note">You earn a win when the winner is your single largest bet. Each win earns 1 point for Online, 5 for AGI or 10 for Arena. Ties on points go to the higher balance, then the earlier signup. RivalCoins have no cash value. <a href="#rivalcoin-terms" aria-haspopup="dialog">Terms and conditions</a></p>
       <input id="spectator-search" type="search" aria-label="Search by spectator name" placeholder="Search spectators…" autocomplete="off" disabled>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Spectator standings">
         <table class="leaderboard-table spectator-table" aria-labelledby="spectator-leaderboard-title">
-          <thead><tr><th aria-label="Rank">#</th><th>Spectator</th><th>Wins</th><th>Events</th><th>RivalCoin balance</th></tr></thead>
-          <tbody id="spectator-leaderboard-rows"><tr><td colspan="5">Loading spectators…</td></tr></tbody>
+          <thead><tr><th aria-label="Rank">#</th><th>Spectator</th><th>Points</th><th>Wins</th><th>Events</th><th>RivalCoin balance</th></tr></thead>
+          <tbody id="spectator-leaderboard-rows"><tr><td colspan="6">Loading spectators…</td></tr></tbody>
         </table>
       </div>
       <div class="leaderboard-pagination">
@@ -353,8 +358,8 @@
   </dialog>
   <dialog class="modal form-modal" id="form-modal" aria-labelledby="form-title"><div class="modal-inner"><button class="modal-close" type="button" aria-label="Close form">×</button><h2 id="form-title">Get involved</h2><p class="form-fallback">Having trouble? <button id="form-reload" type="button">Reload the form</button></p><iframe id="tally-frame" title="Get involved form" src="about:blank"></iframe></div></dialog>
 
-  <script type="module" src="assets/site-overlays.js?v=wallet-1"></script>
+  <script type="module" src="assets/site-overlays.js?v=win-points-1"></script>
   <script src="assets/mobile-layout.js?v=performance-1"></script>
-  <script type="module" src="assets/app.js?v=wallet-1"></script>
+  <script type="module" src="assets/app.js?v=win-points-1"></script>
 </body>
 </html>

@@ -44,7 +44,9 @@ Search by team or player name. Click a team logo, team name or player name
 to open a card. Click the card to see its other side.
 
 Under Spectators / Community, choose View spectator leaderboard to see
-individuals ranked by wins, then RivalCoin balance, then earliest signup.
+individuals ranked by win points, then RivalCoin balance, then earliest signup.
+The table shows each person’s total wins and wins by competition format.
+The winner must be the spectator’s single largest bet to earn win points.
 The app supplies the ranks and includes reserved coins in the balance.
 Keep rewards and rates in the FAQ, rules and template aligned with the app.
 Edit the RivalCoin terms in index.html. Keep the #rivalcoin-terms link
