@@ -104,7 +104,12 @@ import { boardLogoUrl, escapeHtml, imageBadge, installCards, prize, standingsCar
     }, true);
 
     home.innerHTML = ordered.length ? ordered.slice(0,5).map(row).join('') : '<tr><td colspan="5">No teams yet.</td></tr>';
-    renderPages(complete, ordered, 'team', row, ({team}, matches) => matches(team.name) || team.members.some(matches));
+    // The page only needs five teams. Avoid requesting more logos for a closed dialog.
+    function setupFullBoard() {
+      renderPages(complete, ordered, 'team', row, ({team}, matches) => matches(team.name) || team.members.some(matches));
+    }
+    if (complete.closest('dialog').open) setupFullBoard();
+    else document.getElementById('complete-leaderboard-link').addEventListener('click', setupFullBoard, { once: true });
   }
 
   function renderSpectators(spectators) {

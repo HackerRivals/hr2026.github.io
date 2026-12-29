@@ -1,6 +1,7 @@
 (() => {
   const CONFIG_FILE = 'site-config.txt';
   const app = 'https://app.hackerrivals.com';
+  const faqTopics = ['General', 'Arena', 'Online', 'Gatherings'];
   const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 
   function parseConfig(text) {
@@ -53,7 +54,13 @@
 
     data.faq = data.faq
       .filter(item => (item.question || '').trim())
-      .map(item => ({ q: item.question || '', a: item.answer || '', anchor: /^[a-z0-9-]+$/.test(item.anchor || '') ? item.anchor : '', category: ['General', 'Arena', 'Online', 'Gatherings'].includes(item.category) ? item.category : 'General' }));
+      .map((item, index) => ({
+        q: item.question,
+        a: item.answer || '',
+        anchor: /^[a-z0-9-]+$/.test(item.anchor || '') ? item.anchor : String(index + 1),
+        aliases: (item.aliases || '').split(/\s+/).filter(Boolean),
+        category: faqTopics.includes(item.category) ? item.category : 'General'
+      }));
 
     data.rules = data.rules
       .filter(item => (item.title || '').trim())
@@ -81,8 +88,19 @@
     return `${path}${joiner}v=${encodeURIComponent(version || '1')}`;
   }
 
+  // Only use previews of the matching originals. Increasing asset_version
+  // immediately switches back to the editor's replacement files.
+  function imageAttributes(path, version, deferred = false) {
+    const original = versioned(path, version);
+    const prefix = deferred ? 'data-' : '';
+    const preview = version === '4' && path?.match(/^content\/(?:city-images\/(0[1-6]-city)\.jpg|sponsor-logos\/(07-5000days-logo)\.png)$/);
+    const srcset = preview ? ` ${prefix}srcset="assets/previews/v4/${preview[1] || preview[2]}.webp 1x"` : '';
+    return `loading="lazy" decoding="async" ${prefix}src="${original}"${srcset}`;
+  }
+
   async function loadData() {
-    const response = await fetch(`${CONFIG_FILE}?t=${Date.now()}`, { cache: 'no-store' });
+    // Revalidate the same URL so unchanged deployments can return a 304.
+    const response = await fetch(CONFIG_FILE, { cache: 'no-cache' });
     if (!response.ok) throw new Error(`Unable to load ${CONFIG_FILE}`);
     return parseConfig(await response.text());
   }
@@ -90,14 +108,27 @@
   function setupNavigation() {
     const toggle = document.querySelector('.nav-toggle');
     const nav = document.querySelector('.main-nav');
-    toggle?.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', String(open));
+      if (open) nav.scrollTop = 0;
+    }
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a')) setOpen(false);
     });
-    nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      nav.classList.remove('open');
-      toggle?.setAttribute('aria-expanded', 'false');
-    }));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        setOpen(false);
+        toggle.focus({ preventScroll: true });
+      }
+    });
+    function dismissOutside(event) {
+      if (nav.classList.contains('open') && !nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+    }
+    document.addEventListener('click', dismissOutside);
+    document.addEventListener('focusin', dismissOutside);
+    matchMedia('(max-width: 820px)').addEventListener('change', () => setOpen(false));
   }
 
   function setupModals() {
@@ -164,7 +195,7 @@
     const image = card.querySelector('img');
     const fallback = 'assets/images/hero-stage-live.webp';
     if (event.image) image.addEventListener('error', () => { image.src = fallback; }, { once: true });
-    image.src = event.image || fallback;
+    image.dataset.src = event.image || fallback;
     card.querySelector('.event-format').textContent = event.label;
     const name = card.querySelector('h3');
     name.textContent = event.name;
@@ -209,6 +240,28 @@
     const host = grid.querySelector('.other-city');
     let events = [], cards = [], signature = '[]', fetching = false;
 
+    // Native lazy loading can still request all six placeholders before the
+    // feed replaces them. Only start images for the cards near the viewport.
+    function loadImages() {
+      for (const image of grid.querySelectorAll('img[data-src]')) {
+        if (image.dataset.srcset) image.srcset = image.dataset.srcset;
+        image.src = image.dataset.src;
+        delete image.dataset.src;
+        delete image.dataset.srcset;
+      }
+    }
+    let nearGrid = !('IntersectionObserver' in window);
+    if (nearGrid) loadImages();
+    else {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        nearGrid = true;
+        observer.disconnect();
+        loadImages();
+      }, { rootMargin: '200px 0px' });
+      observer.observe(grid);
+    }
+
     function update(now) {
       events = events.filter(event => event.start > now);
       const upcoming = events.slice(0, 6);
@@ -217,6 +270,7 @@
         signature = key;
         cards = upcoming.map(eventCard);
         grid.replaceChildren(...cards.map(item => item.card), ...defaults.slice(cards.length), host);
+        if (nearGrid) loadImages();
       }
       cards.forEach(item => item.tick(now));
     }
@@ -256,6 +310,46 @@
     });
   }
 
+  function setupFaqSearch(list) {
+    const search = document.getElementById('faq-search');
+    const status = document.getElementById('faq-status');
+    const groups = [...list.querySelectorAll('.faq-group')].map(group => ({
+      group,
+      items: [...group.querySelectorAll('.faq-item')].map(item => ({
+        item, text: item.textContent.toLowerCase()
+      }))
+    }));
+    let filtering = false;
+    function filter() {
+      const query = search.value.trim().toLowerCase();
+      const words = query.split(/\s+/);
+      let count = 0;
+      for (const entry of groups) {
+        const { group, items } = entry;
+        if (!filtering) entry.wasOpen = group.open;
+        let matches = 0;
+        for (const { item, text } of items) {
+          item.hidden = !words.every(word => text.includes(word));
+          if (!item.hidden) matches++;
+        }
+        group.hidden = matches === 0;
+        group.open = query ? matches > 0 : entry.wasOpen;
+        count += matches;
+      }
+      filtering = Boolean(query);
+      status.textContent = !query ? '' : count === 0 ? 'No matches. Try a different word.'
+        : count === 1 ? '1 matching question' : count + ' matching questions';
+    }
+    search.disabled = !groups.length;
+    search.addEventListener('input', filter);
+    return function clearSearch() {
+      if (filtering) {
+        search.value = '';
+        filter();
+      }
+    };
+  }
+
   function render(data) {
     const assetVersion = data.settings.asset_version || '1';
 
@@ -263,10 +357,6 @@
       const key = el.dataset.link;
       setLink(el, data.links[key]);
     });
-
-
-
-
 
     const note = document.getElementById('leaderboard-note');
     if (note) note.textContent = data.settings.leaderboard_note || '';
@@ -279,7 +369,7 @@
       const linkClass = cityUrl ? '' : ' disabled-link';
       return `
         <article class="city-card">
-          <img src="${versioned(city.image, assetVersion)}" alt="${city.city} skyline">
+          <img ${imageAttributes(city.image, assetVersion, true)} alt="${city.city} skyline">
           <div class="city-overlay"></div>
           <div class="city-info"><h3>${city.city}</h3><p>${city.country}</p><a class="city-action ${status}${linkClass}" href="${cityUrl || '#'}" ${cityUrl ? '' : 'aria-disabled="true"'}>${statusLabel[status]} →</a></div>
         </article>`;
@@ -295,31 +385,39 @@
     const sponsorRow = document.getElementById('sponsor-row');
     if (sponsorRow) {
       sponsorRow.innerHTML = data.sponsors.length
-        ? data.sponsors.map(sponsor => `<a class="sponsor logo-${sponsor.theme}" href="${sponsor.url || '#'}" aria-label="Visit ${sponsor.name}"><img src="${versioned(sponsor.image, assetVersion)}" alt="${sponsor.name}"></a>`).join('')
+        ? data.sponsors.map(sponsor => `<a class="sponsor logo-${sponsor.theme}" href="${sponsor.url || '#'}" aria-label="Visit ${sponsor.name}"><img ${imageAttributes(sponsor.image, assetVersion)} alt="${sponsor.name}"></a>`).join('')
         : '<p class="empty-state">Add SPONSOR sections to site-config.txt to show past sponsors.</p>';
     }
 
     const faqList = document.getElementById('faq-list');
-    const faqTopics = ['General', 'Arena', 'Online', 'Gatherings'];
     const faqGroups = faqTopics.map(category => ({
       category,
       items: data.faq.filter(item => item.category === category)
     })).filter(group => group.items.length);
     faqList.innerHTML = faqGroups.length
       ? faqGroups.map(({ category, items }) => `
-        <section class="faq-group" aria-label="${category} FAQs">
-          <h4>${category}</h4>
-          ${items.map((item, i) => `
-            <details class="faq-item" id="faq-${item.anchor || (data.faq.indexOf(item) + 1)}" ${category === 'General' && i === 0 ? 'open' : ''}>
+        <details class="faq-group">
+          <summary><h4>${category}</h4></summary>
+          ${items.map(item => `
+            <details class="faq-item" id="faq-${item.anchor}">
               <summary>${item.q}</summary>
               <p>${item.a}</p>
             </details>`).join('')}
-        </section>`).join('')
+        </details>`).join('')
       : '<p class="empty-state">Add FAQ sections to site-config.txt to show questions here.</p>';
 
+    const clearSearch = setupFaqSearch(faqList);
+    // Keep bookmarks working when two questions are combined.
+    const faqAliases = new Map();
+    for (const item of data.faq) {
+      for (const alias of item.aliases) faqAliases.set('faq-' + alias, 'faq-' + item.anchor);
+    }
     function revealLinkedFaq(focus = false) {
-      const target = document.getElementById(location.hash.slice(1));
-      if (!target || !target.matches('details.faq-item')) return;
+      const id = location.hash.slice(1);
+      const target = document.getElementById(faqAliases.get(id) || id);
+      if (!target?.matches('details.faq-item')) return;
+      clearSearch();
+      target.closest('.faq-group').open = true;
       target.open = true;
       if (focus) target.querySelector('summary').focus({ preventScroll: true });
       target.scrollIntoView({ block: 'start' });
@@ -334,7 +432,6 @@
     });
     window.addEventListener('hashchange', () => revealLinkedFaq());
     window.HackerRivalsUI.updateLinks();
-    window.HackerRivalsMobile.setup();
     revealLinkedFaq();
 
     const renderSections = (items, emptyMessage) => items.length
@@ -378,6 +475,11 @@
     }
   }
 
+  document.addEventListener('error', event => {
+    const image = event.target;
+    if (image.matches?.('.city-card img[srcset], .sponsor img[srcset]')) image.removeAttribute('srcset');
+    else if (image.matches?.('.sponsor img')) image.replaceWith(image.alt);
+  }, true);
   void loadStandings('teams');
   document.getElementById('spectator-leaderboard-link').addEventListener('click', () => loadStandings('spectators'), {once:true});
   setupNavigation();
@@ -389,7 +491,9 @@
       console.error(error);
       const banner = document.createElement('div');
       banner.className = 'config-error';
-      banner.textContent = 'Website content could not be loaded. Make sure site-config.txt is present and the site is being viewed through GitHub Pages or another web server.';
+      banner.setAttribute('role', 'alert');
+      banner.innerHTML = 'Some site content couldn’t load. <button type="button">Reload page</button>';
+      banner.querySelector('button').onclick = () => location.reload();
       document.body.prepend(banner);
     });
 })();

@@ -86,6 +86,10 @@ For host, set url= to the destination page or form.
 
 Each city image is in content/city-images/.
 The fixed filenames are 01-city.jpg through 06-city.jpg.
+When replacing a city photo or sponsor logo under the same filename,
+increase asset_version in [SETTINGS] by one and publish site-config.txt
+with the replacement. This switches the page from the smaller previews
+to your new files. No image conversion is required.
 
 Blank CITY sections in the clean template are ignored automatically.
 
@@ -96,6 +100,8 @@ These are already populated from the currently published HackerRivals content, s
 They are also retained in site-config-template.txt.
 
 Edit the text after question=, answer=, title= or text= only when you want to change the published content.
+FAQ search updates automatically from each question and answer.
+Keep anchor= and aliases= values so links to individual answers still work.
 
 
 F. PAST SPONSOR LOGOS
@@ -106,7 +112,7 @@ name=
 image=
 theme=
 
-The current real list is AWS, Microsoft, Google Cloud, Elastic, Couchbase and BDO.
+The current list includes AWS, Microsoft, Google Cloud, Elastic, Couchbase, BDO and 5,000 Days.
 
 Microsoft and BDO use fixed files in content/sponsor-logos/.
 AWS and Google Cloud use current public brand artwork URLs.

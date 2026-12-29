@@ -42,6 +42,10 @@ City images use fixed filenames in `content/city-images/` with `01-city.jpg` thr
 
 Sponsor assets that are stored locally live in `content/sponsor-logos/`. The sponsor list and image paths are controlled by `[SPONSOR]` sections in the text config.
 
+The homepage uses smaller WebP previews for the six default city photos and the 5,000 Days logo at `asset_version=4`. If a preview fails, the browser uses the original. When replacing an image in place, increment `asset_version` in `site-config.txt` so the new originals load directly. The original files stay in `content/`.
+
+The homepage and WhatsApp page use `brand-512.webp` and `favicon-64.png` in `assets/images/`. When the brand changes, update these copies along with the original artwork. The card renderer still uses the original PNG.
+
 See **`HOW-TO-UPDATE.txt`** for simple step by step instructions.
 
 ## GitHub Pages

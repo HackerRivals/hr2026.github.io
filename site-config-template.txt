@@ -153,77 +153,157 @@ name=BDO
 image=content/sponsor-logos/06-bdo-logo.svg
 theme=light
 
+[SPONSOR 7]
+name=5,000 Days
+image=content/sponsor-logos/07-5000days-logo.png
+theme=light
+url=https://5000days.net
+
 # FAQ
+# Keep each anchor unchanged. Use aliases for older links, separated by spaces.
 
 [FAQ 1]
 category=General
-question=What makes this different from a traditional hackathon?
-answer=HackerRivals brings the community together through three official formats. Arena is our 3-hour in-person competition built for a live audience. Online teams compete every week in 1-hour hackathons for global leaderboard points. Gatherings bring local builders together for Underground networking events and small, in-person AGI app competitions.
+anchor=formats
+aliases=1
+question=Which event should I choose?
+answer=Choose Online to code all week and compete remotely, or apply for Arena to compete on stage. At local Gatherings, meet builders at Underground or use your phone to build an app or back a team at AGI.
 
 [FAQ 2]
-category=Arena
-question=How does the Arena competition format work?
-answer=Teams move through three rounds: concept presentation, an elimination round, then an Arena final with polished presentations and demos where possible.
+category=General
+anchor=team-entry
+question=Do I need a team to compete?
+answer=Yes. Create or join a team of 2–5 approved members, including the captain. For Online and AGI, each teammate checks in for the same event. The second check-in makes your entry official. Arena teams apply together.
 
 [FAQ 3]
-category=Arena
-question=How can the audience participate in the competition?
-answer=The audience votes during the event, helps choose the Whammy challenge and plays a direct role in deciding which teams advance and win.
+category=General
+anchor=spectator-mode
+aliases=12
+question=Can I switch between competing and watching?
+answer=Choose Competitor or Spectator in Profile. You’ll keep your team and results. If you’ve checked in to compete, withdraw while registration is open or wait until your active events end before switching.
 
 [FAQ 4]
-category=Arena
-anchor=qualify
-question=How do we qualify for Arena?
-answer=Sign in, open Events and choose “Arena gates”. Each member of your team of 2–5 must pass the quiz and add a GitHub username in Profile. Your captain then submits a team pitch. The judges and organizer vote to select up to six teams with verified GitHub accounts. Apply early because selection can close before the posted deadline.
+category=General
+anchor=tickets
+aliases=9 8
+question=How much does it cost to attend?
+answer=Competitors enter free. Spectator prices vary. Sign in to <a href="https://app.hackerrivals.com/#events">Events</a> for tickets, venues and RSVP links. Deliberately skipping the competition after using a free competitor ticket to enter leads to removal and a permanent ban from HackerRivals events.
 
 [FAQ 5]
-category=Arena
-question=What are the technology requirements and sponsor integrations?
-answer=Cloud credits and sponsor technologies may be provided. Sponsor tools can be part of challenges, while competition development happens live during the event.
+category=General
+anchor=local-invitations
+question=How do I hear about events near me?
+answer=Save your country and state or province in <a href="https://app.hackerrivals.com/#profile/invitations">Profile</a>. Under “Chat and invitations”, choose whether to receive local emails for Gatherings, Arena or both.
 
 [FAQ 6]
 category=Arena
-question=What entertainment elements can spectators expect?
-answer=Expect a produced live show with an MC, big screens, voting, live statistics and interactive audience moments throughout the competition.
+anchor=qualify
+aliases=arena-pitch
+question=How do we get a place on stage?
+answer=Choose “Arena gates” in <a href="https://app.hackerrivals.com/#events">Events</a>. Each teammate must pass the quiz and add a GitHub username in Profile. Your captain pitches the team in writing or with a video or website link. Judges and the organizer vote to select up to six teams. Apply early because selection can close before the deadline.
 
 [FAQ 7]
 category=Arena
-anchor=final
-question=What are the prizes and recognition?
-answer=In the final round of Arena, the audience and judges vote on the winner. Cash prizes and the HackerRivals trophy are awarded on stage immediately. Sponsor credits, swag and other benefits can vary by event. Leaderboard point awards and prizes are set per event.
+anchor=arena-quiz
+question=How does the Arena quiz work?
+answer=Each teammate answers 20 questions about hackathons and AI. You can look up answers. Get at least 14 right to pass. If you fail or time out, you can retry after 24 hours while applications are open.
 
 [FAQ 8]
 category=Arena
-question=Where exactly is the event located?
-answer=The currently published FAQ lists Northeastern University at 375 Queen St W in Toronto, with a nearby VIP after party location for that event.
+anchor=arrival
+aliases=build
+question=What happens if we’re selected?
+answer=The app registers your whole team. Accept your GitHub invitations and check the dashboard for the venue and arrival time. Bring laptops, chargers and adapters for the build room.
 
 [FAQ 9]
-category=General
-question=How do tickets work and why do you charge?
-answer=All competitors receive a free ticket to the event so they can compete. Competitors who use that ticket to enter but then deliberately skip the competition will be removed from the event immediately and banned from all future HackerRivals events, including as a paid attendee or an online contestant. This policy protects the time and places reserved for genuine competitors. Spectator ticketing varies by event.
+category=Arena
+anchor=challenge
+aliases=5
+question=When can we start building? Can we use AI?
+answer=Start when the challenge opens in the app on event morning. You can use AI for ideas, design and coding. Check the brief for required sponsor tools. Only registered teammates can work on your solution.
 
 [FAQ 10]
 category=Arena
-anchor=build
-question=What amenities and support are provided?
-answer=At the in-person event, teams build in a dedicated room with food and drinks provided. Other support varies by event and may include WiFi, workshops, sponsor demos and technical support.
+anchor=whammy
+aliases=2 first-pitch
+question=What’s the Whammy and when is it revealed?
+answer=Each team opens the three-hour show with a pitch, usually five minutes long. Spectators then vote for a surprise requirement, the Whammy. A judge reveals it to everyone. In Round 2, teams show how their prototypes meet that requirement.
 
 [FAQ 11]
 category=Arena
-anchor=challenge
-question=How should I prepare for the competition?
-answer=Practice the relevant technologies, but do not build the competition project in advance. The creative challenge is shared with qualified teams on the morning of the in-person event; development begins only after it is released.
+anchor=arena-voting
+aliases=3 6
+question=How do I vote from the audience?
+answer=Scan the QR code at the venue and sign in as a spectator. Each vote has a different code. Pick one Whammy, rank the teams after their demos, then rank the finalists. You get one ballot per vote.
 
 [FAQ 12]
 category=Arena
-question=What happens if I want to attend as a spectator only?
-answer=Spectators can watch the rounds, participate in voting, enjoy the production, network and take part in the live HackerRivals experience.
+anchor=final
+aliases=elimination
+question=How are the finalists and winner chosen?
+answer=Judges’ rankings count for two-thirds of the score and audience rankings for one-third. The top two teams present their finished solutions. Both groups vote again with the same weighting, then a judge announces the winner. Points and prizes vary by event.
+
+[FAQ 13]
+category=Online
+anchor=online-round
+question=How does the weekly Online showdown work?
+answer=Anyone in the world can join. Teams of 2–5 work on their code all week, then compete at the same time in one global showdown. It runs every week of the year and lasts up to an hour. Each teammate checks in for that week’s showdown in <a href="https://app.hackerrivals.com/#events">Events</a>.
+
+[FAQ 14]
+category=Online
+anchor=online-qualifiers
+question=Does an Online win qualify us for Arena?
+answer=No. Each showdown is a standalone competition for global leaderboard points. Apply for Arena separately through “Arena gates”.
+
+[FAQ 15]
+category=Online
+anchor=online-spectator
+question=What can Online spectators do?
+answer=Open the showdown during registration and choose “Enter as Spectator”. You can see the teams, read the challenge and follow the official results. Online is view-only for spectators.
+
+[FAQ 16]
+category=Gatherings
+anchor=gatherings
+question=What’s the difference between Underground and AGI?
+answer=Underground is a social meetup where you can find future teammates. AGI is an in-person app competition. Come with a team, join one when you arrive or watch as a spectator.
+
+[FAQ 17]
+category=Gatherings
+anchor=gatherings-rsvp
+aliases=gatherings-chat
+question=How do I RSVP and join the group chat?
+answer=Sign in to <a href="https://app.hackerrivals.com/#events">Events</a> and open “Event details” for the venue and RSVP link. Book on the linked site, then return to confirm your RSVP and unlock the chat. AGI competitors also check in on event day.
+
+[FAQ 18]
+category=Gatherings
+anchor=agi-phone
+question=Do I need a laptop or GitHub for AGI?
+answer=A phone is enough. Competitors need a GitHub username in Profile and must accept the invitation to their team’s repository before coding. Spectators don’t need GitHub.
+
+[FAQ 19]
+category=Gatherings
+anchor=agi-agenda
+aliases=agi-timing
+question=How much time do we get at AGI?
+answer=A judge starts the shared clock. Teams usually get 30 minutes to check in, 15 minutes to plan after the challenge reveal, 5 minutes each to pitch and 30 minutes to build. Spectators then have 5 minutes to try the apps and finish investing their RivalCoins.
+
+[FAQ 20]
+category=Gatherings
+anchor=agi-investments
+question=How do I use RivalCoins at AGI?
+answer=Choose “Enter as Spectator” and look for “RivalCoin investments”. You can split your event budget across teams during coding and change your picks until final investments close. The default budget is 200,000 RivalCoins. At the usual 5× rate, putting 10,000 RivalCoins on the winning team earns you 50,000 RivalCoins. The spectator leaderboard counts your earnings across events. RivalCoins have no cash value. <a href="#rivalcoin-terms" aria-haspopup="dialog">Read the RivalCoin terms and conditions</a>.
+
+[FAQ 21]
+category=Gatherings
+anchor=agi-judging
+question=Do spectator bets affect who wins AGI?
+answer=Yes. Bets count for one-third of the result and judges’ scores for two-thirds. Whoever bets the most on the winning team earns the spectator title. The spectator leaderboard ranks you by total RivalCoins earned across events.
 
 # COMPETITION RULES
 
 [RULE 1]
 title=Team composition
-text=Arena, Online and Gathering AGI require teams of 2–5 people, including the captain. Teams must enter each listed competition separately. Each participant must check in for that event before registration closes. Teams outside the 2–5 member range cannot compete. Extra human help outside the registered team can cause immediate elimination.
+text=Arena, Online and Gathering AGI require teams of 2–5 approved members, including the captain. Enter each event separately. For Online and AGI, each teammate must check in before registration closes. The second check-in makes the entry official. Arena registers selected teams together. Extra human help outside the registered team can cause immediate elimination.
 
 [RULE 2]
 title=Onboarding
@@ -243,7 +323,7 @@ text=Teams retain ownership of their IP and grant HackerRivals permission to sha
 
 [RULE 6]
 title=Selection and participation
-text=Arena selection is separate from the weekly Online hackathons. Each teammate must pass the Arena quiz and the captain must submit a team pitch. There is no competitor registration fee.
+text=For Arena, every teammate must pass the quiz with at least 14 correct answers out of 20 and provide a GitHub username. The captain submits the team pitch. The judges and organizer vote on pitches and select up to six teams with verified GitHub accounts. Selection can close early. There is no competitor registration fee.
 
 [RULE 7]
 title=Equipment and internet
@@ -259,11 +339,15 @@ text=Late arrival can lead to disqualification. Teams must follow presentation a
 
 [RULE 10]
 title=Demos and judging
-text=Arena teams receive fixed demo and Q and A slots. Judging criteria and deadlines are shared during onboarding and on event day.
+text=Follow the demo and Q&A time limits for your Arena. Spectators choose the Whammy after Round 1. Teams must show it in their Round 2 demo. Judges’ rankings count for two-thirds of the score and spectators’ rankings for one-third in both Round 2 and the final. The top two teams advance from Round 2. A judge resolves ties for a place and confirms the winner after the final.
 
 [RULE 11]
 title=Safety and compliance
 text=Projects must be legal and safe. Teams must follow venue requirements, technical limits and the HackerRivals Code of Conduct.
+
+[RULE 12]
+title=Gathering AGI
+text=Accept your GitHub invitation before coding, build in the assigned repository and follow the shared countdown. Spectators can invest RivalCoins during coding and the final investment window. Judges’ scores count for two-thirds of the result and spectator investments for one-third. After investments close, every judge must score before a judge reveals the winner and the leaderboard updates.
 
 # CODE OF CONDUCT
 
@@ -302,99 +386,3 @@ text=Report violations promptly to a committee member or volunteer. Reports are 
 [CONDUCT 9]
 title=Consequences
 text=Violations can lead to warnings, disqualification, removal, loss of sponsorship privileges or bans from future HackerRivals events.
-
-[FAQ 13]
-category=Online
-anchor=online-qualifiers
-question=Does an Online round qualify us for Arena?
-answer=No. Each weekly Online hackathon is a standalone competition. Your team earns points toward the global leaderboard. To compete in Arena, apply separately through Arena gates.
-
-[FAQ 14]
-category=Arena
-anchor=arrival
-question=Where do qualified teams compete?
-answer=Qualified teams attend the event venue in person for the 3-hour competition. Arrive ready to build and present on stage; follow the arrival and onboarding instructions for your event.
-
-[FAQ 15]
-category=Arena
-anchor=first-pitch
-question=What happens in the first pitch round?
-answer=Each team gets five minutes on stage to pitch its idea to the audience in the first round of the in-person competition.
-
-[FAQ 16]
-category=Arena
-anchor=whammy
-question=What is the Whammy?
-answer=After the first pitch round, an audience-voted Whammy challenge is revealed. It adds a curve ball that teams must incorporate into their solution.
-
-[FAQ 17]
-category=Arena
-anchor=elimination
-question=How does the elimination round work?
-answer=Each team gets another five minutes to present its idea, architecture and a demo if possible. The audience votes to choose the two finalists.
-
-[SPONSOR 7]
-name=5,000 Days
-image=content/sponsor-logos/07-5000days-logo.png
-theme=light
-url=https://5000days.net
-
-# Gatherings
-
-[FAQ 18]
-category=Gatherings
-anchor=gatherings
-question=What’s the difference between Underground and AGI?
-answer=Underground is a local networking event. Come meet other builders and find future teammates. AGI (Advanced Gathering Intelligence) is a small, in-person competition over food and drinks. Form a team, pitch an idea and build an app. Each event has its own winner and awards points on the HackerRivals leaderboard.
-
-[FAQ 19]
-category=Gatherings
-anchor=gatherings-rsvp
-question=Where can I find the venue and RSVP link?
-answer=Open Events to see the city, country, date and planned start time. For both Underground and AGI, sign in to see the venue, address and RSVP link. Complete your booking on the RSVP site.
-
-[FAQ 24]
-category=Gatherings
-anchor=gatherings-chat
-question=How can I hear about local Gatherings and meet people before the event?
-answer=Add your city, state or province and country to your profile to receive local invitations. After booking, sign in and confirm your RSVP on the event details page to join the group chat and find teammates. You can block or report someone in chat. Chat and invitation emails are on by default. You can turn either off in your profile.
-
-[FAQ 25]
-category=Gatherings
-anchor=agi-phone
-question=Do I need a laptop for AGI?
-answer=No. AGI is designed for both competitors and spectators to take part with just a smartphone. Competitors can join a team, check in, pitch and build an app. Spectators can try the apps and vote by investing RivalCoins in their favorite teams.
-
-[FAQ 20]
-category=Gatherings
-anchor=agi-agenda
-question=What happens at a Gathering AGI event, step by step?
-answer=Use the first 30 minutes to form or join a team of 2–5 people. Each teammate checks in for that event. Teams then have 15 minutes to work out their pitch and 5 minutes each to share it with the room. Each team gets its own GitHub repository, automatically assigned and managed by HackerRivals, and 30 minutes to build an app. Everyone can then try the apps. Spectators have a final 5 minutes to vote by investing RivalCoins in their favorite teams.
-
-[FAQ 21]
-category=Gatherings
-anchor=agi-timing
-question=When does AGI start and how do I follow the time?
-answer=The listed time is the planned start. A judge starts the event when the room is ready. Everyone sees the same countdown for discussion, each team’s pitch, coding and final investments. Any assigned judge can start, pause, resume, stop or reset it. The master admin can adjust each countdown’s duration. The default limit is 10 teams.
-
-[FAQ 26]
-category=Gatherings
-anchor=agi-investments
-question=How do spectators use RivalCoins?
-answer=Choose “Enter as Spectator” and look for “RivalCoin investments”. You can split your event budget across teams during coding and change your picks until final investments close. The default budget is 200,000 RivalCoins. At the usual 5× rate, putting 10,000 RivalCoins on the winning team earns you 50,000 RivalCoins. The spectator leaderboard counts your earnings across events. RivalCoins have no cash value. <a href="#rivalcoin-terms" aria-haspopup="dialog">Read the RivalCoin terms and conditions</a>.
-
-[FAQ 22]
-category=Gatherings
-anchor=agi-judging
-question=How do teams earn leaderboard points at AGI?
-answer=Judges’ scores count for two-thirds of the result. Spectators decide the remaining one-third by investing RivalCoins in teams. Once final investments close and every judge has scored, everyone sees “And the winner is…” A judge selects “Reveal winner” to announce the results. HackerRivals automatically awards leaderboard points based on the final rankings.
-
-[RULE 12]
-title=Gathering AGI
-text=Build in the GitHub repository assigned to your team and follow the shared countdown. Once coding ends, everyone can try the apps. Judges’ scores count for two-thirds of the result and spectator RivalCoin investments count for one-third. Judges must all submit their scores before a judge reveals the winner and the leaderboard updates.
-
-[FAQ 23]
-category=General
-anchor=team-entry
-question=How do we enter a competition? Can I compete solo?
-answer=You need a team of 2–5 people, including the captain, for Arena, Online and Gathering AGI. If you’re on your own, join a team or add a teammate before entering. Each participant must sign in, open Events, choose the same listed competition and check in with the team. Your entry becomes official once at least two teammates have checked in. A sixth person cannot enter. Repeat this for every competition you want to enter.
