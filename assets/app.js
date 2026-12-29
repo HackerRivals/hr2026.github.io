@@ -451,9 +451,9 @@
       if (!response.ok) throw new Error('Standings unavailable');
       const { teams, spectators } = await response.json();
       if (audience) {
-        for (const {position, name, events, wins, virtualReturn} of spectators) {
+        for (const {position, name, events, wins, balance, virtualReturn} of spectators) {
           if (!Number.isSafeInteger(position) || typeof name !== 'string' || !Number.isSafeInteger(events) ||
-              !Number.isSafeInteger(wins) || !Number.isFinite(virtualReturn)) throw new Error('Invalid spectator standings');
+              !Number.isSafeInteger(wins) || !Number.isFinite(balance ?? virtualReturn)) throw new Error('Invalid spectator standings');
         }
         window.HackerRivalsUI.renderSpectators(spectators);
         return;

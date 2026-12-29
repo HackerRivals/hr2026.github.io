@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon-64.png">
   <link rel="preload" as="image" href="assets/images/hero-stage-currencies.webp" fetchpriority="high">
   <link rel="preconnect" href="https://app.hackerrivals.com" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css?v=performance-1">
+  <link rel="stylesheet" href="assets/styles.css?v=wallet-1">
   <link rel="modulepreload" href="assets/card-frame.js?v=standings-1">
   <link rel="stylesheet" href="assets/cards.css?v=standings-1">
 </head>
@@ -69,7 +69,7 @@
         <article class="event-format-card">
           <p class="eyebrow">3 hours · In person</p>
           <h3>Arena</h3>
-          <p>Up to six teams compete in front of a live audience that changes the challenge. To apply, each teammate takes a quiz and the captain pitches the team.</p>
+          <p>Up to six teams compete live. The audience changes the challenge and can <a href="#faq-arena-investments" data-faq-link>back teams with RivalCoins</a>. To apply, each teammate takes a quiz and the captain pitches the team.</p>
           <a class="text-link" data-link="compete" href="https://app.hackerrivals.com/#events">Choose a competition →</a>
         </article>
         <article class="event-format-card">
@@ -198,8 +198,8 @@
           <li><h3>Take the mic</h3>In <a href="#faq-whammy" data-faq-link>Round 1</a>, pitch your idea to the room. Who will use it and why?</li>
           <li><h3>The Whammy</h3>Spectators <a href="#faq-arena-voting" data-faq-link>scan a QR code</a> to choose a surprise twist. A judge reveals it to every team at once.</li>
           <li><h3>Build backstage</h3>Head to the <a href="#faq-arrival" data-faq-link>build room</a> and work the Whammy into your prototype before Round 2.</li>
-          <li><h3>Face elimination</h3>Show your prototype in action. Judges and spectators rank the teams to send <a href="#faq-final" data-faq-link>two to the final</a>.</li>
-          <li><h3>The final</h3>Demo your finished solution. The judges and audience rank the finalists again before a judge <a href="#faq-final" data-faq-link>announces the winner</a>.</li>
+          <li><h3>Face elimination</h3>Show your prototype in action. Judges’ rankings and spectators’ <a href="#faq-arena-investments" data-faq-link>RivalCoin picks</a> send two teams to the final.</li>
+          <li><h3>The final</h3>Demo your finished solution. Spectators can <a href="#faq-arena-final-picks" data-faq-link>shift their stakes</a> between finalists before a judge <a href="#faq-final" data-faq-link>announces the winner</a>.</li>
         </ol>
       </section>
     </section>
@@ -264,22 +264,36 @@
         <img loading="lazy" class="rivalcoin" src="assets/images/rivalcoin.webp" width="84" height="84" alt="">
         <div><p class="eyebrow">HackerRivals</p><h2 id="rivalcoin-terms-title">RivalCoin terms and conditions</h2></div>
       </header>
-      <section class="modal-rule">
-        <h3>In-game use only</h3>
-        <p>RivalCoins are points spectators use to back teams and earn a place on the HackerRivals leaderboard. RivalCoin is not real money or a cryptocurrency. RivalCoins have no cash value and cannot be redeemed for money or prizes. Team cash prizes are separate.</p>
-      </section>
-      <section class="modal-rule">
-        <h3>Event budgets and winnings</h3>
-        <p>Each Online or Gatherings AGI event has its own budget and multiplier. Unused RivalCoins expire. Winnings add to your spectator leaderboard total and cannot be spent in another event. In Online competitions, picks have no effect on official team placements.</p>
-      </section>
-      <section class="modal-rule">
-        <h3>About the name</h3>
-        <p>When we created RivalCoin for HackerRivals, our search found no documented cryptocurrency called RivalCoin. We did find earlier uses of the name for unrelated in-game credits.</p>
-      </section>
-      <section class="modal-rule">
-        <h3>Other currencies and transfers</h3>
-        <p>HackerRivals has no affiliation with any existing or future currency, token or game credit that shares the RivalCoin name. You cannot exchange RivalCoins or transfer value between HackerRivals and any of them in either direction. Any exception to either rule must be stated explicitly in these terms.</p>
-      </section>
+      <div class="modal-content" role="region" aria-label="RivalCoin terms" tabindex="0">
+        <section class="modal-rule">
+          <h3>In-game use only</h3>
+          <p>RivalCoins are points spectators use to back teams and earn a place on the HackerRivals leaderboard. RivalCoin is not real money or a cryptocurrency. RivalCoins have no cash value and cannot be redeemed for money or prizes. Team cash prizes are separate.</p>
+        </section>
+        <section class="modal-rule">
+          <h3>Your balance and rewards</h3>
+          <p>Each account receives a one-time starting balance of 200,000 RivalCoins. Unused coins and winnings carry over. You earn a spectator reward once per event you enter. Online adds 1,000 RivalCoins, Gatherings AGI adds 2,000 and Arena adds 5,000.</p>
+        </section>
+        <section class="modal-rule">
+          <h3>Picks and payouts</h3>
+          <p>Saved picks reserve coins until the result. The default payouts are 1.5× for Online, 3× for Gatherings AGI and 5× for Arena. The event’s displayed rate applies to your full winning stake and includes that stake in the payout. You lose coins placed on other teams. Everyone who backs the winner gets one win, even if they lose coins overall.</p>
+        </section>
+        <section class="modal-rule">
+          <h3>Voting weight</h3>
+          <p>Online picks never change team placements. Each spectator’s bets count at full weight up to 2,000 RivalCoins for Gatherings AGI and 5,000 for Arena. Larger totals scale down proportionally for voting only.</p>
+        </section>
+        <section class="modal-rule">
+          <h3>Arena finals</h3>
+          <p>The Whammy vote is free. Once Round 2 voting closes, you can only move your existing stake on the finalists between those two teams. Coins on eliminated teams stay locked. Only your final stake on the winner earns a payout and a win.</p>
+        </section>
+        <section class="modal-rule">
+          <h3>About the name</h3>
+          <p>When we created RivalCoin for HackerRivals, our search found no documented cryptocurrency called RivalCoin. We did find earlier uses of the name for unrelated in-game credits.</p>
+        </section>
+        <section class="modal-rule">
+          <h3>Other currencies and transfers</h3>
+          <p>HackerRivals has no affiliation with any existing or future currency, token or game credit that shares the RivalCoin name. You cannot exchange RivalCoins or transfer value between HackerRivals and any of them in either direction. Any exception to either rule must be stated explicitly in these terms.</p>
+        </section>
+      </div>
     </div>
   </dialog>
   <dialog class="modal" id="conduct-modal" aria-labelledby="conduct-title"><div class="modal-inner"><button class="modal-close" type="button" aria-label="Close">×</button><p class="eyebrow">HackerRivals</p><h2 id="conduct-title">Code of conduct</h2><div class="modal-content" id="conduct-content"></div></div></dialog>
@@ -315,11 +329,11 @@
     <div class="modal-inner">
       <button class="modal-close" type="button" aria-label="Close spectator leaderboard">×</button>
       <div class="coin-heading"><img loading="lazy" src="assets/images/rivalcoin.webp" class="rivalcoin" width="54" height="54" alt=""><h2 id="spectator-leaderboard-title">Spectator leaderboard</h2></div>
-      <p class="spectator-note">Ranked by total RivalCoins earned. Earlier signups win ties. RivalCoins have no cash value. <a href="#rivalcoin-terms" aria-haspopup="dialog">Terms and conditions</a></p>
+      <p class="spectator-note">Most wins first, then highest balance, then earliest signup. Balances include reserved coins. RivalCoins have no cash value. <a href="#rivalcoin-terms" aria-haspopup="dialog">Terms and conditions</a></p>
       <input id="spectator-search" type="search" aria-label="Search by spectator name" placeholder="Search spectators…" autocomplete="off" disabled>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Spectator standings">
         <table class="leaderboard-table spectator-table" aria-labelledby="spectator-leaderboard-title">
-          <thead><tr><th aria-label="Rank">#</th><th>Spectator</th><th>Events</th><th>Wins</th><th>RivalCoins earned</th></tr></thead>
+          <thead><tr><th aria-label="Rank">#</th><th>Spectator</th><th>Wins</th><th>Events</th><th>RivalCoin balance</th></tr></thead>
           <tbody id="spectator-leaderboard-rows"><tr><td colspan="5">Loading spectators…</td></tr></tbody>
         </table>
       </div>
@@ -339,8 +353,8 @@
   </dialog>
   <dialog class="modal form-modal" id="form-modal" aria-labelledby="form-title"><div class="modal-inner"><button class="modal-close" type="button" aria-label="Close form">×</button><h2 id="form-title">Get involved</h2><p class="form-fallback">Having trouble? <button id="form-reload" type="button">Reload the form</button></p><iframe id="tally-frame" title="Get involved form" src="about:blank"></iframe></div></dialog>
 
-  <script type="module" src="assets/site-overlays.js?v=performance-1"></script>
+  <script type="module" src="assets/site-overlays.js?v=wallet-1"></script>
   <script src="assets/mobile-layout.js?v=performance-1"></script>
-  <script type="module" src="assets/app.js?v=performance-1"></script>
+  <script type="module" src="assets/app.js?v=wallet-1"></script>
 </body>
 </html>

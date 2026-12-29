@@ -234,14 +234,26 @@ category=Arena
 anchor=arena-voting
 aliases=3 6
 question=How do I vote from the audience?
-answer=Scan the QR code at the venue and sign in as a spectator. Each vote has a different code. Pick one Whammy, rank the teams after their demos, then rank the finalists. You get one ballot per vote.
+answer=Scan the QR code for each round and sign in as a spectator. You have one Whammy vote, which costs no RivalCoins. The Round 2 and final QR codes take you to the event page, where your RivalCoin picks help choose the top two and the winner.
+
+[FAQ 25]
+category=Arena
+anchor=arena-investments
+question=When can I back an Arena team with RivalCoins?
+answer=Enter the Arena as a spectator to collect 5,000 RivalCoins. From Round 1 until the Round 2 vote closes, back teams under “RivalCoin investments” and choose “Save Investments”. In the final you can only move coins already on the two finalists. At the default 5× rate, a final stake of 10,000 on the winner returns 50,000 RivalCoins, including your stake.
 
 [FAQ 12]
 category=Arena
 anchor=final
 aliases=elimination
 question=How are the finalists and winner chosen?
-answer=Judges’ rankings count for two-thirds of the score and audience rankings for one-third. The top two teams present their finished solutions. Both groups vote again with the same weighting, then a judge announces the winner. Points and prizes vary by event.
+answer=Judges’ rankings count for two-thirds of the score and spectator picks for one-third. The first 5,000 RivalCoins you stake count at full weight. Above that, your total voting weight stays at 5,000, divided in proportion to your picks. The top two teams present their finished solutions and the same voting cap applies in the final. If nobody backed either finalist, the judges decide.
+
+[FAQ 26]
+category=Arena
+anchor=arena-final-picks
+question=Can I change my Arena bets for the final?
+answer=Yes, if you backed either finalist. Open the event page or scan the final QR code. From the top-two announcement until voting closes, you can move your combined stake between the finalists. If you had 3,000 on one and 1,000 on the other, you can divide those 4,000 however you like. You can’t add coins or move stakes from eliminated teams. Only your final stake on the winner earns a payout and a win.
 
 [FAQ 13]
 category=Online
@@ -259,7 +271,7 @@ answer=No. Each showdown is a standalone competition for global leaderboard poin
 category=Online
 anchor=online-spectator
 question=How do I bet on an Online team with RivalCoins?
-answer=Open the competition in <a href="https://app.hackerrivals.com/#events">Events</a> and choose “Enter as Spectator” in Spectator mode. Once the judge reveals the challenge, split your budget across teams under “RivalCoin investments” and select “Save Investments”. You can revise your picks until a judge closes investments or publishes results. Only the official finishing order decides who wins. At the default 5× rate, 10,000 RivalCoins on the winner earns you 50,000. <a href="#rivalcoin-terms" aria-haspopup="dialog">RivalCoin terms and conditions</a>
+answer=Open the competition in <a href="https://app.hackerrivals.com/#events">Events</a> and choose “Enter as Spectator” to collect 1,000 RivalCoins. After the challenge reveal, back one or more teams under “RivalCoin investments” and select “Save Investments”. You can change your picks until a judge closes investments or publishes results. Bets never change the official finishing order. At the default 1.5× rate, a winning stake of 10,000 returns 15,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">RivalCoin terms and conditions</a>
 
 [FAQ 16]
 category=Gatherings
@@ -291,19 +303,31 @@ answer=A judge starts the shared clock. Teams usually get 30 minutes to check in
 category=Gatherings
 anchor=agi-investments
 question=How do I use RivalCoins at AGI?
-answer=Choose “Enter as Spectator” and look for “RivalCoin investments”. Split your event budget across teams during coding and choose “Save Investments”. You can change your picks until final investments close. The default budget is 200,000 RivalCoins. At the usual 5× rate, putting 10,000 RivalCoins on the winner earns you 50,000. <a href="#rivalcoin-terms" aria-haspopup="dialog">Read the RivalCoin terms and conditions</a>.
+answer=Choose “Enter as Spectator” to collect 2,000 RivalCoins. During coding, put coins on one or more teams under “RivalCoin investments” and choose “Save Investments”. You can change your picks until final investments close. At the default 3× rate, a winning stake of 10,000 returns 30,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">Read the RivalCoin terms and conditions</a>.
 
 [FAQ 22]
 category=General
 anchor=rivalcoin-balance
 question=Do RivalCoins carry over between events?
-answer=You get a fresh budget for each Online or Gatherings AGI competition, normally 200,000 RivalCoins. Unused coins expire. Winnings count towards your total on the spectator leaderboard across both formats. They never increase your next event budget. The organiser can set a different starting budget and payout multiplier for each event.
+answer=Yes. You start with 200,000 RivalCoins once, when you create your account. Your unused coins and winnings carry over to your next event. Each competition rewards you once for entering as a spectator, even if your balance is zero. You get 1,000 for Online, 2,000 for Gatherings AGI and 5,000 for Arena.
+
+[FAQ 23]
+category=General
+anchor=rivalcoin-payouts
+question=How do bets and payouts change my RivalCoin balance?
+answer=You can split whole RivalCoins across teams. Saved picks reserve those coins until the result, so you can’t use them twice. Your payout includes your winning stake. Stakes on other teams are lost. The default payouts are 1.5× for Online, 3× for Gatherings AGI and 5× for Arena. Check the multiplier in the event before saving your picks.
+
+[FAQ 24]
+category=General
+anchor=spectator-leaderboard
+question=How do I earn a win on the spectator leaderboard?
+answer=Back the winning team with at least one RivalCoin. Everyone who does earns one win for that competition, even if their other bets leave them down overall. The leaderboard ranks you by wins, then by total RivalCoin balance, including coins reserved for pending picks. If both are tied, the earlier signup ranks higher.
 
 [FAQ 21]
 category=Gatherings
 anchor=agi-judging
 question=Do spectator bets affect who wins AGI?
-answer=Yes. Bets count for one-third of the result and judges’ scores for two-thirds. Whoever bets the most on the winning team earns the spectator title. The spectator leaderboard ranks you by total RivalCoins earned across events.
+answer=Yes. Spectator bets decide one-third of the result and the judges decide two-thirds. Each spectator has up to 2,000 RivalCoins of voting weight. If you stake 8,000 on one team and 2,000 on another, your vote splits 1,600 to 400. Your full bets still count for payouts.
 
 # COMPETITION RULES
 
@@ -345,7 +369,7 @@ text=Late arrival can lead to disqualification. Teams must follow presentation a
 
 [RULE 10]
 title=Demos and judging
-text=Follow the demo and Q&A time limits for your Arena. Spectators choose the Whammy after Round 1. Teams must show it in their Round 2 demo. Judges’ rankings count for two-thirds of the score and spectators’ rankings for one-third in both Round 2 and the final. The top two teams advance from Round 2. A judge resolves ties for a place and confirms the winner after the final.
+text=Follow the demo and Q&A time limits for your Arena. Each spectator has one free Whammy vote after Round 1. Teams must show the Whammy in their Round 2 demo. Judges’ rankings count for two-thirds of the score and spectator picks for one-third in both Round 2 and the final. Each spectator’s bets count in full up to 5,000 RivalCoins of voting weight. Larger totals scale down proportionally. The top two teams advance. A judge resolves ties and confirms the winner.
 
 [RULE 11]
 title=Safety and compliance
@@ -353,11 +377,15 @@ text=Projects must be legal and safe. Teams must follow venue requirements, tech
 
 [RULE 12]
 title=Gathering AGI
-text=Accept your GitHub invitation before coding, build in the assigned repository and follow the shared countdown. Spectators can invest RivalCoins during coding and the final investment window. Judges’ scores count for two-thirds of the result and spectator investments for one-third. After investments close, every judge must score before a judge reveals the winner and the leaderboard updates.
+text=Accept your GitHub invitation before coding, build in the assigned repository and follow the shared countdown. Spectators can invest RivalCoins during coding and the final investment window. Judges’ scores count for two-thirds of the result and spectator investments for one-third. Each spectator’s voting weight is capped at 2,000 RivalCoins and split in proportion to their picks. The full winning stake counts for payouts. After investments close, every judge must score before a judge reveals the winner.
 
 [RULE 13]
 title=Online spectator investments
 text=Spectators may back eligible teams with RivalCoins after the challenge reveal. The last picks saved before investments close count. Publishing results closes any open investments. Only the official finishing order determines team placements, points and prizes. Spectators earn RivalCoins on the amount they invested in the winning team at the event’s displayed multiplier.
+
+[RULE 14]
+title=Arena spectator investments
+text=Round 2 voting closes new bets. During the final, spectators who backed one or both finalists may redistribute the combined amount on those teams until final voting closes. Stakes on eliminated teams stay locked. Only the final amount on the winner pays out at the event’s multiplier. Picking a finalist alone earns no win or payout.
 
 # CODE OF CONDUCT
 
