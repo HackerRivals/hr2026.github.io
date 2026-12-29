@@ -237,8 +237,8 @@ answer=No. Each showdown is a standalone competition for global leaderboard poin
 [FAQ 15]
 category=Online
 anchor=online-spectator
-question=What can Online spectators do?
-answer=Open the showdown during registration and choose “Enter as Spectator”. You can see the teams, read the challenge and follow the official results. Online is view-only for spectators.
+question=How do I bet on an Online team with RivalCoins?
+answer=Open the competition in <a href="https://app.hackerrivals.com/#events">Events</a> and choose “Enter as Spectator” in Spectator mode. Once the judge reveals the challenge, split your budget across teams under “RivalCoin investments” and select “Save Investments”. You can revise your picks until a judge closes investments or publishes results. Only the official finishing order decides who wins. At the default 5× rate, 10,000 RivalCoins on the winner earns you 50,000. <a href="#rivalcoin-terms" aria-haspopup="dialog">RivalCoin terms and conditions</a>
 
 [FAQ 16]
 category=Gatherings
@@ -270,7 +270,13 @@ answer=A judge starts the shared clock. Teams usually get 30 minutes to check in
 category=Gatherings
 anchor=agi-investments
 question=How do I use RivalCoins at AGI?
-answer=Choose “Enter as Spectator” and look for “RivalCoin investments”. You can split your event budget across teams during coding and change your picks until final investments close. The default budget is 200,000 RivalCoins. At the usual 5× rate, putting 10,000 RivalCoins on the winning team earns you 50,000 RivalCoins. The spectator leaderboard counts your earnings across events. RivalCoins have no cash value. <a href="#rivalcoin-terms" aria-haspopup="dialog">Read the RivalCoin terms and conditions</a>.
+answer=Choose “Enter as Spectator” and look for “RivalCoin investments”. Split your event budget across teams during coding and choose “Save Investments”. You can change your picks until final investments close. The default budget is 200,000 RivalCoins. At the usual 5× rate, putting 10,000 RivalCoins on the winner earns you 50,000. <a href="#rivalcoin-terms" aria-haspopup="dialog">Read the RivalCoin terms and conditions</a>.
+
+[FAQ 22]
+category=General
+anchor=rivalcoin-balance
+question=Do RivalCoins carry over between events?
+answer=You get a fresh budget for each Online or Gatherings AGI competition, normally 200,000 RivalCoins. Unused coins expire. Winnings count towards your total on the spectator leaderboard across both formats. They never increase your next event budget. The organiser can set a different starting budget and payout multiplier for each event.
 
 [FAQ 21]
 category=Gatherings
@@ -330,6 +336,10 @@ text=Projects must be legal and safe. Teams must follow venue requirements, tech
 [RULE 12]
 title=Gathering AGI
 text=Accept your GitHub invitation before coding, build in the assigned repository and follow the shared countdown. Spectators can invest RivalCoins during coding and the final investment window. Judges’ scores count for two-thirds of the result and spectator investments for one-third. After investments close, every judge must score before a judge reveals the winner and the leaderboard updates.
+
+[RULE 13]
+title=Online spectator investments
+text=Spectators may back eligible teams with RivalCoins after the challenge reveal. The last picks saved before investments close count. Publishing results closes any open investments. Only the official finishing order determines team placements, points and prizes. Spectators earn RivalCoins on the amount they invested in the winning team at the event’s displayed multiplier.
 
 # ------------------------------------------------
 # CODE OF CONDUCT
