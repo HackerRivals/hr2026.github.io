@@ -234,20 +234,20 @@ category=Arena
 anchor=arena-voting
 aliases=3 6
 question=How do I vote from the audience?
-answer=Scan the QR code for each round and sign in as a spectator. You have one Whammy vote, which costs no RivalCoins. The Round 2 and final QR codes take you to the event page, where your RivalCoin picks help choose the top two and the winner.
+answer=Scan the QR code for each round and sign in as a spectator. You have one Whammy vote, which costs no RivalCoins. The Round 2 and final QR codes take you to the event page, where your RivalCoin bets help choose the top two and the winner.
 
 [FAQ 25]
 category=Arena
 anchor=arena-investments
 question=When can I back an Arena team with RivalCoins?
-answer=Enter the Arena as a spectator to collect 5,000 RivalCoins. From Round 1 until the Round 2 vote closes, back teams under “RivalCoin investments” and choose “Save Investments”. When the top two are announced, your stakes on either finalist stay in play at 5× by default. You can move those coins between the two teams. New bets pay 1.3×. Only coins on the eventual winner pay out.
+answer=Enter the Arena as a spectator to collect 5,000 RivalCoins. From Round 1 until the Round 2 vote closes, back teams under “RivalCoin bets” and choose “Save Bets”. When the top two are announced, your stakes on either finalist stay in play at 5× by default. You can move those coins between the two teams. New bets pay 1.3×. Only coins on the eventual winner pay out.
 
 [FAQ 12]
 category=Arena
 anchor=final
 aliases=elimination
 question=How are the finalists and winner chosen?
-answer=Judges’ rankings count for two-thirds of the score and spectator picks for one-third. The first 5,000 RivalCoins you stake count at full weight. Above that, your total voting weight stays at 5,000, divided in proportion to your picks. The top two teams present their finished solutions and the same voting cap applies in the final. If nobody backed either finalist, the judges decide.
+answer=Judges’ rankings count for two-thirds of the score and spectator bets for one-third. The first 5,000 RivalCoins you stake count at full weight. Above that, your total voting weight stays at 5,000, divided in proportion to your bets. The top two teams present their finished solutions and the same voting cap applies in the final. If nobody backed either finalist, the judges decide.
 
 [FAQ 26]
 category=Arena
@@ -271,7 +271,7 @@ answer=No. Each showdown is a standalone competition for global leaderboard poin
 category=Online
 anchor=online-spectator
 question=How do I bet on an Online team with RivalCoins?
-answer=Open the competition in <a href="https://app.hackerrivals.com/#events">Events</a> and choose “Enter as Spectator” to collect 1,000 RivalCoins. After the challenge reveal, back one or more teams under “RivalCoin investments” and select “Save Investments”. You can change your picks until a judge closes investments or publishes results. Bets never change the official finishing order. At the default 1.5× rate, a winning stake of 10,000 returns 15,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">RivalCoin terms and conditions</a>
+answer=Open the competition in <a href="https://app.hackerrivals.com/#events">Events</a> and choose “Enter as Spectator” to collect 1,000 RivalCoins. After the challenge reveal, back one or more teams under “RivalCoin bets” and select “Save Bets”. You can change your bets until a judge closes betting or publishes results. Bets never change the official finishing order. At the default 1.5× rate, a winning stake of 10,000 returns 15,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">RivalCoin terms and conditions</a>
 
 [FAQ 16]
 category=Gatherings
@@ -297,13 +297,13 @@ category=Gatherings
 anchor=agi-agenda
 aliases=agi-timing
 question=How much time do we get at AGI?
-answer=A judge starts the shared clock. Teams usually get 30 minutes to check in, 15 minutes to plan after the challenge reveal, 5 minutes each to pitch and 30 minutes to build. Spectators then have 5 minutes to try the apps and finish investing their RivalCoins.
+answer=A judge starts the shared clock. Teams usually get 30 minutes to check in, 15 minutes to plan after the challenge reveal, 5 minutes each to pitch and 30 minutes to build. Spectators then have 5 minutes to try the apps and place or adjust their final bets.
 
 [FAQ 20]
 category=Gatherings
 anchor=agi-investments
 question=How do I use RivalCoins at AGI?
-answer=Choose “Enter as Spectator” to collect 2,000 RivalCoins. During coding, put coins on one or more teams under “RivalCoin investments” and choose “Save Investments”. You can change your picks until final investments close. At the default 3× rate, a winning stake of 10,000 returns 30,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">Read the RivalCoin terms and conditions</a>.
+answer=Choose “Enter as Spectator” to collect 2,000 RivalCoins. During coding, put coins on one or more teams under “RivalCoin bets” and choose “Save Bets”. You can change your bets until the final betting window closes. At the default 3× rate, a winning stake of 10,000 returns 30,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">Read the RivalCoin terms and conditions</a>.
 
 [FAQ 22]
 category=General
@@ -315,7 +315,7 @@ answer=Yes. You start with 200,000 RivalCoins once, when you create your account
 category=General
 anchor=rivalcoin-payouts
 question=How do bets and payouts change my RivalCoin balance?
-answer=You can split whole RivalCoins across teams. Saved picks reserve those coins until the result, so you can’t use them twice. Payouts include the winning stake. You lose stakes on other teams. By default, bets on the winner pay 1.5× for Online and 3× for Gatherings AGI. In Arena, bets carried into the final pay 5× on the winner and new final bets pay 1.3× on the winner. Check the displayed rates before saving.
+answer=You can split whole RivalCoins across teams. Saved bets reserve those coins until the result, so you can’t use them twice. Payouts include the winning stake. You lose stakes on other teams. By default, bets on the winner pay 1.5× for Online and 3× for Gatherings AGI. In Arena, bets carried into the final pay 5× on the winner and new final bets pay 1.3× on the winner. Check the displayed rates before saving.
 
 [FAQ 24]
 category=General
@@ -381,7 +381,7 @@ text=Late arrival can lead to disqualification. Teams must follow presentation a
 
 [RULE 10]
 title=Demos and judging
-text=Follow the demo and Q&A time limits for your Arena. Each spectator has one free Whammy vote after Round 1. Teams must show the Whammy in their Round 2 demo. Judges’ rankings count for two-thirds of the score and spectator picks for one-third in both Round 2 and the final. Each spectator’s bets count in full up to 5,000 RivalCoins of voting weight. Larger totals scale down proportionally. The top two teams advance. A judge resolves ties and confirms the winner.
+text=Follow the demo and Q&A time limits for your Arena. Each spectator has one free Whammy vote after Round 1. Teams must show the Whammy in their Round 2 demo. Judges’ rankings count for two-thirds of the score and spectator bets for one-third in both Round 2 and the final. Each spectator’s bets count in full up to 5,000 RivalCoins of voting weight. Larger totals scale down proportionally. The top two teams advance. A judge resolves ties and confirms the winner.
 
 [RULE 11]
 title=Safety and compliance
@@ -389,14 +389,14 @@ text=Projects must be legal and safe. Teams must follow venue requirements, tech
 
 [RULE 12]
 title=Gathering AGI
-text=Accept your GitHub invitation before coding, build in the assigned repository and follow the shared countdown. Spectators can invest RivalCoins during coding and the final investment window. Judges’ scores count for two-thirds of the result and spectator investments for one-third. Each spectator’s voting weight is capped at 2,000 RivalCoins and split in proportion to their picks. The full winning stake counts for payouts. After investments close, every judge must score before a judge reveals the winner.
+text=Accept your GitHub invitation before coding, build in the assigned repository and follow the shared countdown. Spectators can bet RivalCoins during coding and the final betting window. Judges’ scores count for two-thirds of the result and spectator bets for one-third. Each spectator’s voting weight is capped at 2,000 RivalCoins and split in proportion to their bets. The full winning stake counts for payouts. After betting closes, every judge must score before a judge reveals the winner.
 
 [RULE 13]
-title=Online spectator investments
-text=Spectators may back eligible teams with RivalCoins after the challenge reveal. The last picks saved before investments close count. Publishing results closes any open investments. Only the official finishing order determines team placements, points and prizes. Spectators earn RivalCoins on the amount they invested in the winning team at the event’s displayed multiplier.
+title=Online spectator bets
+text=After the challenge reveal, you can bet RivalCoins on eligible teams and change your bets until betting closes. Your last saved bets count. Publishing results closes betting. Only the official finishing order determines team placements, points and prizes. Bets on the winning team pay out at the event’s displayed multiplier.
 
 [RULE 14]
-title=Arena spectator investments
+title=Arena spectator bets
 text=There is no payout when the top two advance. The total staked on both finalists stays committed, and spectators can move it between those teams until the final vote closes. Bets on eliminated teams are lost. Any spectator can add new bets during the final. Only stakes on the winning team pay out, at 5× by default for coins carried into the final and 1.3× for new bets.
 
 [RULE 15]

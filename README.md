@@ -28,7 +28,7 @@ Upcoming Gatherings link to the matching app event. Other events and the default
 
 The homepage shows the top five teams. **View complete leaderboard** includes every registered team, even at zero points. Earlier team registrations win ties. Search by team or member and select a name or logo to open a profile card.
 
-**Spectators / Community** links to the spectator leaderboard above the WhatsApp invitation. It loads when opened and follows the app’s ranking by win points, then current RivalCoin balance, then earliest signup. Balances include coins reserved for unsettled picks. The app supplies each person’s total points and win counts by format. An Online win earns 1 point, a Gatherings AGI win earns 5 and an Arena win earns 10. Practice results stay out of the standings. Both full leaderboards show 10 rows per page with Next and Previous buttons.
+**Spectators / Community** links to the spectator leaderboard above the WhatsApp invitation. It loads when opened and follows the app’s ranking by win points, then current RivalCoin balance, then earliest signup. Balances include coins reserved for unsettled bets. The app supplies each person’s total points and win counts by format. An Online win earns 1 point, a Gatherings AGI win earns 5 and an Arena win earns 10. Practice results stay out of the standings. Both full leaderboards show 10 rows per page with Next and Previous buttons.
 
 The app, results emails, competition rules, FAQ and footer link to [RivalCoin terms and conditions](https://hackerrivals.com/#rivalcoin-terms). Keep the dialog ID stable when updating the text in `index.html`. The gold coin artwork in `assets/images/rivalcoin.webp` is shared with the app. Only team prize amounts use dollars.
 
