@@ -148,6 +148,18 @@ aliases=1
 question=Which event should I choose?
 answer=Choose Online to code all week and compete remotely, or apply for Arena to compete on stage. At local Gatherings, meet builders at Underground or use your phone to build an app or back a team at AGI.
 
+[FAQ 30]
+category=General
+anchor=eligibility
+question=Can I compete or watch if I’m under 18 or haven’t verified my age?
+answer=You can compete, watch and cast a free Whammy vote without RivalCoin verification, subject to local law and event and venue rules. Where permitted, you can also vote for a team at Gatherings AGI and live Arena events. Anyone can view public rankings. To earn or use RivalCoins, sign in and ask the organizer to verify that you’re at least 18. Higher local age limits apply. Use RivalCoins only where permitted. Do not upload ID or enter your date of birth on this site.
+
+[FAQ 31]
+category=General
+anchor=free-team-votes
+question=How do I vote for a team without RivalCoins?
+answer=If you’re under 18 or haven’t verified your age, sign in as a spectator and choose one team while voting is open, where local law and event rules allow. You get one free vote at Gatherings AGI. In live Arena, vote once to help choose the top two and once again in the final. Each choice counts as one full spectator vote. You can’t change it after submitting. You stake nothing and earn no RivalCoins, winnings or spectator win points. Free votes never qualify you for any current or future spectator prize. You can’t combine free team votes and RivalCoin bets in the same event, even if you verify your age later. Online has no team vote. Whammy votes are separate and free.
+
 [FAQ 2]
 category=General
 anchor=team-entry
@@ -213,32 +225,32 @@ category=Arena
 anchor=arena-voting
 aliases=3 6
 question=How do I vote from the audience?
-answer=Scan the QR code for each round and sign in as a spectator. You have one Whammy vote, which costs no RivalCoins. The Round 2 and final QR codes take you to the event page, where your RivalCoin bets help choose the top two and the winner.
+answer=Scan the QR code for each round and sign in as a spectator. The free Whammy vote is separate from the team votes. The Round 2 and final codes open the event page. Where permitted, spectators under 18 or without age verification can choose one team for free in each vote. Verified adults (18+) can vote through RivalCoin bets. You can’t use both methods in one event.
 
 [FAQ 25]
 category=Arena
 anchor=arena-investments
 question=When can I back an Arena team with RivalCoins?
-answer=Enter the Arena as a spectator to collect 5,000 RivalCoins. From Round 1 until the Round 2 vote closes, go to “RivalCoin bets”, enter an amount for each team you want to back and choose “Save Bets”. During this window, saved bets can only increase. In the final, you can move early bets between the two finalists. Early coins on the winner pay 5× by default, even if you moved them. New bets on the winner pay 1.3×.
+answer=After age verification (18+), enter the Arena as a spectator to collect 5,000 RivalCoins. From Round 1 until the Round 2 vote closes, go to “RivalCoin bets”, enter an amount for each team you want to back and choose “Save Bets”. During this window, saved bets can only increase. In the final, you can move early bets between the two finalists. Early coins on the winner pay 5× by default, even if you moved them. New bets on the winner pay 1.3×.
 
 [FAQ 12]
 category=Arena
 anchor=final
 aliases=elimination
 question=How are the finalists and winner chosen?
-answer=Judges’ rankings count for two-thirds of the score and spectator bets for one-third. The first 5,000 RivalCoins you stake count at full weight. Above that, your total voting weight stays at 5,000, divided in proportion to your bets. The top two teams present their finished solutions and the same voting cap applies in the final. If nobody backed either finalist, the judges decide.
+answer=Judges’ rankings count for two-thirds of the score and spectator votes for one-third in both Round 2 and the final. A free team vote has full weight for one team. For verified adults using RivalCoins, bets count at full weight up to 5,000 coins per person. Larger totals scale down proportionally. The top two teams present their finished solutions. If neither finalist has any spectator support, the judges decide.
 
 [FAQ 26]
 category=Arena
 anchor=arena-final-picks
 question=Can I move my Arena bets between finalists or add new bets?
-answer=Yes. Once the top two are announced, open the event page or scan the final QR code. You can move all or part of your early bets between the finalists. The combined early stake stays fixed. Choose “Save Bets” before the final vote closes. Early coins on the winner keep their original rate (usually 5×), even if moved. Bets on eliminated teams are lost. Anyone can add new bets at 1.3×. Once saved, new bets can only increase and must stay on that team. If you move 1,000 early coins to the winner and add 1,000 new coins there, the default payout is 6,300 RivalCoins. Reaching the final alone pays nothing.
+answer=Yes. Once the top two are announced, open the event page or scan the final QR code. You can move all or part of your early bets between the finalists. The combined early stake stays fixed. Choose “Save Bets” before the final vote closes. Early coins on the winner keep their original rate (usually 5×), even if moved. Bets on eliminated teams are lost. Verified adult spectators can add new bets at 1.3×. Once saved, new bets can only increase and must stay on that team. If you move 1,000 early coins to the winner and add 1,000 new coins there, the default payout is 6,300 RivalCoins. Reaching the final alone pays nothing.
 
 [FAQ 13]
 category=Online
 anchor=online-round
 question=How does the weekly Online showdown work?
-answer=Anyone in the world can join. Teams of 2–5 work on their code all week, then compete at the same time in one global showdown. It runs every week of the year and lasts up to an hour. Each teammate checks in for that week’s showdown in <a href="https://app.hackerrivals.com/#events">Events</a>.
+answer=Eligible teams of 2–5 work on their code all week, then compete at the same time in one global showdown. It runs every week of the year and lasts up to an hour. Each teammate checks in for that week’s showdown in <a href="https://app.hackerrivals.com/#events">Events</a>.
 
 [FAQ 14]
 category=Online
@@ -250,7 +262,7 @@ answer=No. Each showdown is a standalone competition for global leaderboard poin
 category=Online
 anchor=online-spectator
 question=How do I bet on an Online team with RivalCoins?
-answer=Open the competition in <a href="https://app.hackerrivals.com/#events">Events</a> and choose “Enter as Spectator” to collect 1,000 RivalCoins. When betting opens, enter amounts for one or more teams and select “Save Bets”. You can place new bets or increase a saved bet until betting closes. You can’t reduce a saved bet or move it to another team. Bets never change the official finishing order. At the default 1.5× rate, a winning stake of 10,000 returns 15,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">RivalCoin terms and conditions</a>
+answer=After age verification (18+), open the competition in <a href="https://app.hackerrivals.com/#events">Events</a> and choose “Enter as Spectator” to collect 1,000 RivalCoins. When betting opens, enter amounts for one or more teams and select “Save Bets”. You can place new bets or increase a saved bet until betting closes. You can’t reduce a saved bet or move it to another team. Bets never change the official finishing order. Online has no team vote. The free Whammy vote in Grid is separate. At the default 1.5× rate, a winning stake of 10,000 returns 15,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">RivalCoin terms and conditions</a>
 
 [FAQ 16]
 category=Gatherings
@@ -282,19 +294,19 @@ answer=A judge starts the shared clock. Teams usually get 30 minutes to check in
 category=Gatherings
 anchor=agi-investments
 question=How do I use RivalCoins at AGI?
-answer=Choose “Enter as Spectator” to collect 2,000 RivalCoins. During coding or the final betting window, enter amounts for one or more teams and choose “Save Bets”. You can raise a saved bet until betting closes, but you can’t reduce it or move it to another team. At the default 3× rate, a winning stake of 10,000 returns 30,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">Read the RivalCoin terms and conditions</a>.
+answer=After age verification (18+), choose “Enter as Spectator” to collect 2,000 RivalCoins. During coding or the final betting window, enter amounts for one or more teams and choose “Save Bets”. You can raise a saved bet until betting closes, but you can’t reduce it or move it to another team. At the default 3× rate, a winning stake of 10,000 returns 30,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">Read the RivalCoin terms and conditions</a>.
 
 [FAQ 29]
 category=General
 anchor=rivalcoin-value
 question=Can I bet or win real money as a spectator?
-answer=No. Spectator bets and payouts use RivalCoins, which are play points with no cash value. You can’t buy, sell, transfer or exchange them for money or prizes. Spectator rankings carry no prizes. Cash prizes are for competing teams. Use RivalCoins only where permitted and if you meet local age requirements. <a href="#rivalcoin-terms" aria-haspopup="dialog">RivalCoin terms and conditions</a>
+answer=No. Spectator bets and payouts use RivalCoins, which are play points with no cash value. You can’t buy, sell, transfer or exchange them for money or prizes. Spectator rankings carry no prizes. Cash prizes are for competing teams. RivalCoins are for verified adults (18+) only. Follow local age requirements and use RivalCoins only where permitted. <a href="#rivalcoin-terms" aria-haspopup="dialog">RivalCoin terms and conditions</a>
 
 [FAQ 22]
 category=General
 anchor=rivalcoin-balance
 question=Do RivalCoins carry over between events?
-answer=Yes. You start with 200,000 RivalCoins once, when you create your account. Your unused coins and winnings carry over to your next event. Each competition rewards you once for entering as a spectator, even if your balance is zero. You get 1,000 for Online, 2,000 for Gatherings AGI and 5,000 for Arena.
+answer=Yes. New accounts start with 0 RivalCoins. Existing members keep their balances. Unused coins and winnings carry over to your next event. Enter as a spectator after age verification to earn one reward per event. You get 1,000 for Online, 2,000 for Gatherings AGI and 5,000 for Arena. Verification does not automatically credit earlier entries.
 
 [FAQ 23]
 category=General
@@ -324,7 +336,7 @@ answer=No. Online, Gatherings AGI and Arena practice use separate practice walle
 category=Gatherings
 anchor=agi-judging
 question=Do spectator bets affect who wins AGI?
-answer=Yes. Spectator bets decide one-third of the result and the judges decide two-thirds. Each spectator has up to 2,000 RivalCoins of voting weight. If you stake 8,000 on one team and 2,000 on another, your vote splits 1,600 to 400. Your full bets still count for payouts.
+answer=Yes. Free team votes and RivalCoin bets together count for one-third of the result. Judges decide the other two-thirds. Each free vote gives one team the full weight of one spectator. For verified adults using RivalCoins, voting weight is capped at 2,000 coins per person. If you stake 8,000 on one team and 2,000 on another, your vote splits 1,600 to 400. Your full bets still count for payouts.
 
 # ------------------------------------------------
 # COMPETITION RULES
@@ -360,8 +372,12 @@ title=Equipment and internet
 text=AGI competitors and spectators can take part using just their phones. For Online and Arena, teams bring their own laptops, peripherals and adapters. Venues provide internet, but speed and stability are not guaranteed.
 
 [RULE 8]
-title=Age
-text=Check venue and event age requirements before attending. Age information may be collected for venue or partner requirements. Only use RivalCoins where permitted and if you meet the applicable age requirements where you are.
+title=Age and eligibility
+text=Age verification (18+) applies only to RivalCoin features. You can compete, watch and cast a free Whammy vote without using RivalCoins, subject to local law and event and venue rules. To earn or use RivalCoins, sign in and have the organizer verify your age. Higher local age limits and restrictions apply.
+
+[RULE 16]
+title=Free team votes
+text=Where local law and event rules permit, spectators under 18 or without age verification can choose one team at Gatherings AGI, one team in the live Arena qualifier and one finalist in the final. Each choice carries one full spectator vote and is final once submitted. Free votes require no stake and earn no winnings or spectator win points. Free votes never qualify you for any current or future spectator prize. Free team votes and RivalCoin bets cannot be combined in one event, even after age verification. Online has no team vote. Whammy votes are separate and free.
 
 [RULE 9]
 title=Attendance and stage time
@@ -369,7 +385,7 @@ text=Late arrival can lead to disqualification. Teams must follow presentation a
 
 [RULE 10]
 title=Demos and judging
-text=Follow the demo and Q&A time limits for your Arena. Each spectator has one free Whammy vote after Round 1. Teams must show the Whammy in their Round 2 demo. Judges’ rankings count for two-thirds of the score and spectator bets for one-third in both Round 2 and the final. Each spectator’s bets count in full up to 5,000 RivalCoins of voting weight. Larger totals scale down proportionally. The top two teams advance. A judge resolves ties and confirms the winner.
+text=Follow the demo and Q&A time limits for your Arena. Each spectator has one free Whammy vote after Round 1. Teams must show the Whammy in their Round 2 demo. Judges’ rankings count for two-thirds of the score and spectator votes for one-third in both Round 2 and the final. Free votes and eligible RivalCoin bets both contribute to the spectator score. Each spectator’s bets count in full up to 5,000 RivalCoins of voting weight. Larger totals scale down proportionally. The top two teams advance. A judge resolves ties and confirms the winner.
 
 [RULE 11]
 title=Safety and compliance
@@ -377,15 +393,15 @@ text=Projects must be legal and safe. Teams must follow venue requirements, tech
 
 [RULE 12]
 title=Gathering AGI
-text=Accept your GitHub invitation before coding, build in the assigned repository and follow the shared countdown. Spectators can place bets or increase them during coding and the final betting window. Saved bets cannot be reduced or moved to another team. Judges’ scores count for two-thirds of the result and spectator bets for one-third. Each spectator’s voting weight is capped at 2,000 RivalCoins and split in proportion to their bets. The full winning stake counts for payouts. After betting closes, every judge must score before a judge reveals the winner.
+text=Accept your GitHub invitation before coding, build in the assigned repository and follow the shared countdown. Verified adult spectators can place bets or increase them during coding and the final betting window. Saved bets cannot be reduced or moved to another team. Judges’ scores count for two-thirds of the result. Free team votes and RivalCoin bets together count for one-third. A spectator using RivalCoins has up to 2,000 coins of voting weight, split in proportion to their bets. The full winning stake counts for payouts. After betting closes, every judge must score before a judge reveals the winner.
 
 [RULE 13]
 title=Online spectator bets
-text=Spectators can bet on eligible teams while betting is open. A saved bet can only increase and stays on the original team. Publishing results closes betting. Only the official finishing order determines team placements, points and prizes. Bets on the winner pay out at the displayed rate.
+text=Verified adult spectators can bet on eligible teams while betting is open. A saved bet can only increase and stays on the original team. Publishing results closes betting. Online has no team vote. Only the official finishing order determines team placements, points and prizes. Bets on the winner pay out at the displayed rate.
 
 [RULE 14]
 title=Arena spectator bets
-text=There is no payout when the top two advance. Bets on eliminated teams are lost. From the announcement of the finalists until the final vote closes, you can move all or part of your early bets between the two finalists. The combined early stake stays fixed. Anyone can place new bets on either finalist. Once saved, new bets can only increase and must stay on that team. Only bets on the winner pay out, at 5× by default for early bets, including moved coins, and 1.3× for new bets.
+text=There is no payout when the top two advance. Bets on eliminated teams are lost. From the announcement of the finalists until the final vote closes, you can move all or part of your early bets between the two finalists. The combined early stake stays fixed. Verified adult spectators can place new bets on either finalist. Once saved, new bets can only increase and must stay on that team. Only bets on the winner pay out, at 5× by default for early bets, including moved coins, and 1.3× for new bets.
 
 [RULE 15]
 title=Spectator leaderboard
