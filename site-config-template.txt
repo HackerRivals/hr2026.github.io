@@ -240,7 +240,7 @@ answer=Scan the QR code for each round and sign in as a spectator. You have one 
 category=Arena
 anchor=arena-investments
 question=When can I back an Arena team with RivalCoins?
-answer=Enter the Arena as a spectator to collect 5,000 RivalCoins. From Round 1 until the Round 2 vote closes, go to “RivalCoin bets”, enter an amount for each team you want to back and choose “Save Bets”. You can increase a saved bet but can’t reduce it or move it to another team. If your team reaches the final and wins, those bets pay 5× by default. New bets during the final pay 1.3× on the winner.
+answer=Enter the Arena as a spectator to collect 5,000 RivalCoins. From Round 1 until the Round 2 vote closes, go to “RivalCoin bets”, enter an amount for each team you want to back and choose “Save Bets”. During this window, saved bets can only increase. In the final, you can move early bets between the two finalists. Early coins on the winner pay 5× by default, even if you moved them. New bets on the winner pay 1.3×.
 
 [FAQ 12]
 category=Arena
@@ -252,8 +252,8 @@ answer=Judges’ rankings count for two-thirds of the score and spectator bets f
 [FAQ 26]
 category=Arena
 anchor=arena-final-picks
-question=Can I add to my Arena bets in the final?
-answer=Yes. Open the event page or scan the final QR code. Early bets stay on the same team at the original rate (usually 5×). Bets on eliminated teams are lost. Until voting closes, anyone can place or increase a new bet on either finalist at 1.3×, even if they missed Round 2. You can’t reduce or move a saved bet. At the default rates, 1,000 early coins plus 1,000 new coins on the winner return 6,300 RivalCoins. Reaching the final alone pays nothing.
+question=Can I move my Arena bets between finalists or add new bets?
+answer=Yes. Once the top two are announced, open the event page or scan the final QR code. You can move all or part of your early bets between the finalists. The combined early stake stays fixed. Choose “Save Bets” before the final vote closes. Early coins on the winner keep their original rate (usually 5×), even if moved. Bets on eliminated teams are lost. Anyone can add new bets at 1.3×. Once saved, new bets can only increase and must stay on that team. If you move 1,000 early coins to the winner and add 1,000 new coins there, the default payout is 6,300 RivalCoins. Reaching the final alone pays nothing.
 
 [FAQ 13]
 category=Online
@@ -321,7 +321,7 @@ answer=Yes. You start with 200,000 RivalCoins once, when you create your account
 category=General
 anchor=rivalcoin-payouts
 question=How do bets and payouts change my RivalCoin balance?
-answer=Use the up and down controls to adjust a bet by 100 RivalCoins at a time, or type a whole number such as 25. Once you save, the coins stay on that team until the result. You can add to the bet while betting is open. Payouts include the winning stake. You lose stakes on other teams. By default, bets on the winner pay 1.5× for Online and 3× for Gatherings AGI. In Arena, bets carried into the final pay 5× on the winner and new final bets pay 1.3× on the winner. Check the displayed rates before saving.
+answer=Use the up and down controls to adjust a bet by 100 RivalCoins at a time, or type a whole number such as 25. Saved coins stay committed until the result. You can increase a bet while betting is open. Only in the Arena final can you move early bets between the two finalists. Payouts include the winning stake. You lose stakes on other teams. By default, bets on the winner pay 1.5× for Online and 3× for Gatherings AGI. In Arena, bets carried into the final pay 5× on the winner and new final bets pay 1.3× on the winner. Check the displayed rates before saving.
 
 [FAQ 24]
 category=General
@@ -333,13 +333,13 @@ answer=You earn a win if you put more RivalCoins on the winning team than on any
 category=Arena
 anchor=arena-win
 question=Which bets count towards an Arena win?
-answer=We add up what you have on each finalist, including both carried and new bets. We compare those totals with your stakes on each eliminated team. If you have 2,000 on the winner and 2,000 on an eliminated team, you get your payout but no win. If the winner is your single largest bet, you also earn 10 points.
+answer=After your last changes, we add up what you have on each finalist, including both carried and new bets. We compare those totals with your stakes on each eliminated team. If you have 2,000 on the winner and 2,000 on an eliminated team, you get your payout but no win. If the winner is your single largest bet, you also earn 10 points.
 
 [FAQ 27]
 category=General
 anchor=practice-rivalcoins
 question=Do practice bets affect my RivalCoin balance or leaderboard rank?
-answer=No. Online, Gatherings AGI and Arena practice use separate practice wallets. You can try the voting and payout rules, including adding new bets in the Arena final. All practice coins, wins and points stay in the rehearsal.
+answer=No. Online, Gatherings AGI and Arena practice use separate practice wallets. In Arena practice you can move early bets between the finalists and add new bets under the same voting and payout rules as a live event. All practice coins, wins and points stay in the rehearsal.
 
 [FAQ 21]
 category=Gatherings
@@ -403,11 +403,11 @@ text=Spectators can bet on eligible teams while betting is open. A saved bet can
 
 [RULE 14]
 title=Arena spectator bets
-text=There is no payout when the top two advance. Early bets stay on the original team. Bets on eliminated teams are lost. Any spectator can place new bets on either finalist until the final vote closes. Saved bets can’t be reduced or moved. Only stakes on the winning team pay out, at 5× by default for coins carried into the final and 1.3× for new bets.
+text=There is no payout when the top two advance. Bets on eliminated teams are lost. From the announcement of the finalists until the final vote closes, you can move all or part of your early bets between the two finalists. The combined early stake stays fixed. Anyone can place new bets on either finalist. Once saved, new bets can only increase and must stay on that team. Only bets on the winner pay out, at 5× by default for early bets, including moved coins, and 1.3× for new bets.
 
 [RULE 15]
 title=Spectator leaderboard
-text=You earn a win when your stake on the winner exceeds your stake on every other team. In Arena, we combine carried and new bets per finalist and also count stakes on eliminated teams. A tie for your largest bet earns no win. Your payout on the winner still applies. A win earns 1 point for Online, 5 for Gatherings AGI or 10 for Arena. Ties on points go to the higher RivalCoin balance, then the earlier signup. Practice results stay out of your live wallet and standings.
+text=You earn a win when your stake on the winner exceeds your stake on every other team. In Arena, we combine carried and new bets per finalist after your last changes and also count stakes on eliminated teams. A tie for your largest bet earns no win. Your payout on the winner still applies. A win earns 1 point for Online, 5 for Gatherings AGI or 10 for Arena. Ties on points go to the higher RivalCoin balance, then the earlier signup. Practice results stay out of your live wallet and standings.
 
 # CODE OF CONDUCT
 
