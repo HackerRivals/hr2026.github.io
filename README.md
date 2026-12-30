@@ -6,7 +6,9 @@ This version is designed so a non programmer can maintain changing website conte
 
 **`site-config.txt`** is the working configuration. It contains the site copy, default city cards and destination links. The app supplies published standings and upcoming events.
 
-**`site-config-template.txt`** is the clean starting template. Rename it to `site-config.txt` when you want to remove the mock variable data. The template retains the FAQ, competition rules and Code of Conduct. Both community links use `/whatsapp.html` for verification. The Cloudflare Worker stores the WhatsApp invite as an encrypted secret.
+**`site-config-template.txt`** is the clean starting template. Rename it to `site-config.txt` when you want to remove the mock variable data. The template retains the FAQ, competition rules and Code of Conduct.
+
+Both WhatsApp links open `/whatsapp.html`. **Continue with HackerRivals** opens `https://app.hackerrivals.com/#whatsapp` for sign-in and the same self-declared 18+ check used for chat and RivalCoins. Only that window on the app origin can start the Turnstile spam check. It sends a site key without account details or a birth date. The Cloudflare Worker receives the group name and spam-check token and keeps the invite in an encrypted secret. This controls access through the website. Invitations shared outside HackerRivals bypass this step.
 
 ## What `site-config.txt` controls
 

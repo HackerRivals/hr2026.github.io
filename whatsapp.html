@@ -31,47 +31,105 @@
       min-height: 46px; padding: .65rem 1.25rem; background: #17e86d; color: #00150a;
       border: 0; border-radius: 5px; cursor: pointer; font: inherit; font-weight: 800;
     }
+    button:disabled { opacity: .65; cursor: wait; }
     @media (max-width: 30rem) { main { border: 0; background: transparent; } }
   </style>
 </head>
 <body>
   <main>
     <img src="assets/images/brand-512.webp" width="512" height="205" alt="HackerRivals">
-    <h1>Join WhatsApp</h1>
-    <form method="post" action="https://canadian-cloud-whatsapp.matt-4e6.workers.dev/join" id="invite">
-      <input type="hidden" name="group" value="hacker_rivals">
-      <input type="hidden" name="cf-turnstile-response" id="token">
-      <p id="status" role="status">A quick check helps keep spam out of the group. WhatsApp will open automatically.</p>
-      <noscript>Enable JavaScript to complete the check.</noscript>
-      <div class="cf-turnstile" data-sitekey="0x4AAAAAAG0KiwcvnOr0Qg4D" data-action="hacker_rivals"
-        data-theme="dark" data-response-field="false" data-size="flexible" data-callback="verified"
-        data-error-callback="failed" data-timeout-callback="failed" data-expired-callback="failed"></div>
-      <button type="button" id="retry" hidden>Try again</button>
-    </form>
-    <a href="/">Back to HackerRivals</a>
+    <h1>Join WhatsApp (18+)</h1>
+    <p>Our WhatsApp community is for adults. Sign in to HackerRivals in a new window. The same age check covers chat and RivalCoins.</p>
+    <p id="status" role="status">After the age check, a quick spam check opens WhatsApp.</p>
+    <noscript>Enable JavaScript to continue.</noscript>
+    <button type="button" id="start">Continue with HackerRivals</button>
+    <p><a href="/">Back to HackerRivals</a></p>
   </main>
   <script>
-    const form = document.getElementById('invite')
+    const app = 'https://app.hackerrivals.com'
     const message = document.getElementById('status')
-    const retry = document.getElementById('retry')
-    retry.addEventListener('click', () => location.reload())
-    function failed() {
-      message.textContent = 'The check didn’t finish. Please try again.'
-      retry.hidden = false
-      return true
+    const start = document.getElementById('start')
+    let popup, watch
+
+    function retry(text) {
+      message.textContent = text
+      start.disabled = false
+      start.hidden = false
+      start.textContent = 'Try again'
     }
-    function verified(token) {
-      if (!token) return failed()
-      document.getElementById('token').value = token
-      retry.hidden = true
-      message.textContent = 'Opening WhatsApp…'
-      form.submit()
+    start.onclick = () => {
+      popup = window.open(app + '/#whatsapp', '_blank', 'popup,width=520,height=740')
+      if (!popup) return retry('Allow pop-ups for HackerRivals to continue.')
+      start.disabled = true
+      start.textContent = 'Waiting for HackerRivals…'
+      message.textContent = 'Finish signing in and checking your age in the HackerRivals window.'
+      watch = setInterval(() => {
+        if (!popup.closed) return
+        clearInterval(watch)
+        popup = null
+        retry('The HackerRivals window closed before the check finished.')
+      }, 500)
     }
-    window.addEventListener('pageshow', event => {
-      if (event.persisted) failed()
+    window.addEventListener('message', event => {
+      if (!popup || !event.isTrusted || event.source !== popup || event.origin !== app ||
+          event.data?.type !== 'hackerrivals:whatsapp') return
+      clearInterval(watch)
+      popup = null
+      const {sitekey} = event.data
+      if (typeof sitekey !== 'string' || !/^0x[\w-]{22}$/.test(sitekey)) {
+        return retry('You need to be signed in and 18 or older to join WhatsApp.')
+      }
+      start.hidden = true
+      checkSpam(sitekey)
     })
-    setTimeout(() => { if (!window.turnstile) failed() }, 12000)
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) location.reload()
+    })
+
+    function checkSpam(sitekey) {
+      message.textContent = 'Checking for spam. WhatsApp will open when the check finishes.'
+      const widget = document.createElement('div')
+      message.after(widget)
+      const script = document.createElement('script')
+      const timeout = setTimeout(failed, 12000)
+      function failed() {
+        if (!widget.isConnected) return true
+        clearTimeout(timeout)
+        widget.remove()
+        script.remove()
+        start.onclick = () => location.reload()
+        retry('The spam check didn’t finish. Please try again.')
+        return true
+      }
+      function verified(token) {
+        if (!widget.isConnected) return
+        if (!token) return failed()
+        widget.remove()
+        message.textContent = 'Opening WhatsApp…'
+        const form = document.createElement('form')
+        form.method = 'post'
+        form.action = 'https://canadian-cloud-whatsapp.matt-4e6.workers.dev/join'
+        form.innerHTML = '<input type="hidden" name="group" value="hacker_rivals">' +
+          '<input type="hidden" name="cf-turnstile-response">'
+        form.elements['cf-turnstile-response'].value = token
+        document.body.append(form)
+        form.submit()
+      }
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+      script.onerror = failed
+      script.onload = () => {
+        clearTimeout(timeout)
+        if (!widget.isConnected) return
+        try {
+          window.turnstile.render(widget, {
+            sitekey, action:'hacker_rivals', theme:'dark', size:widget.clientWidth < 300 ? 'compact' : 'flexible',
+            'response-field':false, retry:'never', 'expired-callback':failed, 'timeout-callback':failed,
+            'error-callback':failed, callback:verified
+          })
+        } catch { failed() }
+      }
+      document.head.append(script)
+    }
   </script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer onerror="failed()"></script>
 </body>
 </html>
