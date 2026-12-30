@@ -240,7 +240,7 @@ answer=Scan the QR code for each round and sign in as a spectator. You have one 
 category=Arena
 anchor=arena-investments
 question=When can I back an Arena team with RivalCoins?
-answer=Enter the Arena as a spectator to collect 5,000 RivalCoins. From Round 1 until the Round 2 vote closes, back teams under “RivalCoin bets” and choose “Save Bets”. When the top two are announced, your stakes on either finalist stay in play at 5× by default. You can move those coins between the two teams. New bets pay 1.3×. Only coins on the eventual winner pay out.
+answer=Enter the Arena as a spectator to collect 5,000 RivalCoins. From Round 1 until the Round 2 vote closes, go to “RivalCoin bets”, enter an amount for each team you want to back and choose “Save Bets”. You can increase a saved bet but can’t reduce it or move it to another team. If your team reaches the final and wins, those bets pay 5× by default. New bets during the final pay 1.3× on the winner.
 
 [FAQ 12]
 category=Arena
@@ -252,8 +252,8 @@ answer=Judges’ rankings count for two-thirds of the score and spectator bets f
 [FAQ 26]
 category=Arena
 anchor=arena-final-picks
-question=Can I change my Arena bets for the final?
-answer=Yes. Open the event page or scan the final QR code. Your combined stake on both finalists stays committed, but you can move it between them until voting closes and keep the 5× rate. Bets on eliminated teams are lost. Anyone can add new bets at 1.3×, even if they missed Round 2. If you finish with 1,000 early coins and 1,000 new coins on the winner, you get 5,000 plus 1,300 back. Reaching the final alone pays nothing.
+question=Can I add to my Arena bets in the final?
+answer=Yes. Open the event page or scan the final QR code. Early bets stay on the same team at the original rate (usually 5×). Bets on eliminated teams are lost. Until voting closes, anyone can place or increase a new bet on either finalist at 1.3×, even if they missed Round 2. You can’t reduce or move a saved bet. At the default rates, 1,000 early coins plus 1,000 new coins on the winner return 6,300 RivalCoins. Reaching the final alone pays nothing.
 
 [FAQ 13]
 category=Online
@@ -271,7 +271,7 @@ answer=No. Each showdown is a standalone competition for global leaderboard poin
 category=Online
 anchor=online-spectator
 question=How do I bet on an Online team with RivalCoins?
-answer=Open the competition in <a href="https://app.hackerrivals.com/#events">Events</a> and choose “Enter as Spectator” to collect 1,000 RivalCoins. After the challenge reveal, back one or more teams under “RivalCoin bets” and select “Save Bets”. You can change your bets until a judge closes betting or publishes results. Bets never change the official finishing order. At the default 1.5× rate, a winning stake of 10,000 returns 15,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">RivalCoin terms and conditions</a>
+answer=Open the competition in <a href="https://app.hackerrivals.com/#events">Events</a> and choose “Enter as Spectator” to collect 1,000 RivalCoins. When betting opens, enter amounts for one or more teams and select “Save Bets”. You can place new bets or increase a saved bet until betting closes. You can’t reduce a saved bet or move it to another team. Bets never change the official finishing order. At the default 1.5× rate, a winning stake of 10,000 returns 15,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">RivalCoin terms and conditions</a>
 
 [FAQ 16]
 category=Gatherings
@@ -297,13 +297,19 @@ category=Gatherings
 anchor=agi-agenda
 aliases=agi-timing
 question=How much time do we get at AGI?
-answer=A judge starts the shared clock. Teams usually get 30 minutes to check in, 15 minutes to plan after the challenge reveal, 5 minutes each to pitch and 30 minutes to build. Spectators then have 5 minutes to try the apps and place or adjust their final bets.
+answer=A judge starts the shared clock. Teams usually get 30 minutes to check in, 15 minutes to plan after the challenge reveal, 5 minutes each to pitch and 30 minutes to build. Spectators then have 5 minutes to try the apps and place their final bets.
 
 [FAQ 20]
 category=Gatherings
 anchor=agi-investments
 question=How do I use RivalCoins at AGI?
-answer=Choose “Enter as Spectator” to collect 2,000 RivalCoins. During coding, put coins on one or more teams under “RivalCoin bets” and choose “Save Bets”. You can change your bets until the final betting window closes. At the default 3× rate, a winning stake of 10,000 returns 30,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">Read the RivalCoin terms and conditions</a>.
+answer=Choose “Enter as Spectator” to collect 2,000 RivalCoins. During coding or the final betting window, enter amounts for one or more teams and choose “Save Bets”. You can raise a saved bet until betting closes, but you can’t reduce it or move it to another team. At the default 3× rate, a winning stake of 10,000 returns 30,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">Read the RivalCoin terms and conditions</a>.
+
+[FAQ 29]
+category=General
+anchor=rivalcoin-value
+question=Can I bet or win real money as a spectator?
+answer=No. Spectator bets and payouts use RivalCoins, which are play points with no cash value. You can’t buy, sell, transfer or exchange them for money or prizes. Spectator rankings carry no prizes. Cash prizes are for competing teams. Use RivalCoins only where permitted and if you meet local age requirements. <a href="#rivalcoin-terms" aria-haspopup="dialog">RivalCoin terms and conditions</a>
 
 [FAQ 22]
 category=General
@@ -315,7 +321,7 @@ answer=Yes. You start with 200,000 RivalCoins once, when you create your account
 category=General
 anchor=rivalcoin-payouts
 question=How do bets and payouts change my RivalCoin balance?
-answer=You can split whole RivalCoins across teams. Saved bets reserve those coins until the result, so you can’t use them twice. Payouts include the winning stake. You lose stakes on other teams. By default, bets on the winner pay 1.5× for Online and 3× for Gatherings AGI. In Arena, bets carried into the final pay 5× on the winner and new final bets pay 1.3× on the winner. Check the displayed rates before saving.
+answer=Use the up and down controls to adjust a bet by 100 RivalCoins at a time, or type a whole number such as 25. Once you save, the coins stay on that team until the result. You can add to the bet while betting is open. Payouts include the winning stake. You lose stakes on other teams. By default, bets on the winner pay 1.5× for Online and 3× for Gatherings AGI. In Arena, bets carried into the final pay 5× on the winner and new final bets pay 1.3× on the winner. Check the displayed rates before saving.
 
 [FAQ 24]
 category=General
@@ -327,13 +333,13 @@ answer=You earn a win if you put more RivalCoins on the winning team than on any
 category=Arena
 anchor=arena-win
 question=Which bets count towards an Arena win?
-answer=We add up what you have on each finalist after your last changes, including both carried and new bets. We compare those totals with your stakes on each eliminated team. If you have 2,000 on the winner and 2,000 on an eliminated team, you get your payout but no win. If the winner is your single largest bet, you also earn 10 points.
+answer=We add up what you have on each finalist, including both carried and new bets. We compare those totals with your stakes on each eliminated team. If you have 2,000 on the winner and 2,000 on an eliminated team, you get your payout but no win. If the winner is your single largest bet, you also earn 10 points.
 
 [FAQ 27]
 category=General
 anchor=practice-rivalcoins
 question=Do practice bets affect my RivalCoin balance or leaderboard rank?
-answer=No. Online, Gatherings AGI and Arena practice use separate practice wallets. You can try the voting and payout rules, including changing your Arena final bets. All practice coins, wins and points stay in the rehearsal.
+answer=No. Online, Gatherings AGI and Arena practice use separate practice wallets. You can try the voting and payout rules, including adding new bets in the Arena final. All practice coins, wins and points stay in the rehearsal.
 
 [FAQ 21]
 category=Gatherings
@@ -373,7 +379,7 @@ text=AGI competitors and spectators can take part using just their phones. For O
 
 [RULE 8]
 title=Age
-text=There is no strict age restriction, although age information may be collected for venue or partner requirements.
+text=Check venue and event age requirements before attending. Age information may be collected for venue or partner requirements. Only use RivalCoins where permitted and if you meet the applicable age requirements where you are.
 
 [RULE 9]
 title=Attendance and stage time
@@ -389,19 +395,19 @@ text=Projects must be legal and safe. Teams must follow venue requirements, tech
 
 [RULE 12]
 title=Gathering AGI
-text=Accept your GitHub invitation before coding, build in the assigned repository and follow the shared countdown. Spectators can bet RivalCoins during coding and the final betting window. Judges’ scores count for two-thirds of the result and spectator bets for one-third. Each spectator’s voting weight is capped at 2,000 RivalCoins and split in proportion to their bets. The full winning stake counts for payouts. After betting closes, every judge must score before a judge reveals the winner.
+text=Accept your GitHub invitation before coding, build in the assigned repository and follow the shared countdown. Spectators can place bets or increase them during coding and the final betting window. Saved bets cannot be reduced or moved to another team. Judges’ scores count for two-thirds of the result and spectator bets for one-third. Each spectator’s voting weight is capped at 2,000 RivalCoins and split in proportion to their bets. The full winning stake counts for payouts. After betting closes, every judge must score before a judge reveals the winner.
 
 [RULE 13]
 title=Online spectator bets
-text=After the challenge reveal, you can bet RivalCoins on eligible teams and change your bets until betting closes. Your last saved bets count. Publishing results closes betting. Only the official finishing order determines team placements, points and prizes. Bets on the winning team pay out at the event’s displayed multiplier.
+text=Spectators can bet on eligible teams while betting is open. A saved bet can only increase and stays on the original team. Publishing results closes betting. Only the official finishing order determines team placements, points and prizes. Bets on the winner pay out at the displayed rate.
 
 [RULE 14]
 title=Arena spectator bets
-text=There is no payout when the top two advance. The total staked on both finalists stays committed, and spectators can move it between those teams until the final vote closes. Bets on eliminated teams are lost. Any spectator can add new bets during the final. Only stakes on the winning team pay out, at 5× by default for coins carried into the final and 1.3× for new bets.
+text=There is no payout when the top two advance. Early bets stay on the original team. Bets on eliminated teams are lost. Any spectator can place new bets on either finalist until the final vote closes. Saved bets can’t be reduced or moved. Only stakes on the winning team pay out, at 5× by default for coins carried into the final and 1.3× for new bets.
 
 [RULE 15]
 title=Spectator leaderboard
-text=You earn a win when your stake on the winner exceeds your stake on every other team. In Arena, we combine carried and new bets per finalist after your last changes and also count stakes on eliminated teams. A tie for your largest bet earns no win. Your payout on the winner still applies. A win earns 1 point for Online, 5 for Gatherings AGI or 10 for Arena. Ties on points go to the higher RivalCoin balance, then the earlier signup. Practice results stay out of your live wallet and standings.
+text=You earn a win when your stake on the winner exceeds your stake on every other team. In Arena, we combine carried and new bets per finalist and also count stakes on eliminated teams. A tie for your largest bet earns no win. Your payout on the winner still applies. A win earns 1 point for Online, 5 for Gatherings AGI or 10 for Arena. Ties on points go to the higher RivalCoin balance, then the earlier signup. Practice results stay out of your live wallet and standings.
 
 # CODE OF CONDUCT
 
