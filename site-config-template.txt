@@ -253,7 +253,7 @@ answer=Judges’ rankings count for two-thirds of the score and spectator bets f
 category=Arena
 anchor=arena-final-picks
 question=Can I move my Arena bets between finalists or add new bets?
-answer=Yes. Once the top two are announced, open the event page or scan the final QR code. You can move all or part of your early bets between the finalists. The combined early stake stays fixed. Choose “Save Bets” before the final vote closes. Early coins on the winner keep their original rate (usually 5×), even if moved. Bets on eliminated teams are lost. Anyone can add new bets at 1.3×. Once saved, new bets can only increase and must stay on that team. If you move 1,000 early coins to the winner and add 1,000 new coins there, the default payout is 6,300 RivalCoins. Reaching the final alone pays nothing.
+answer=Yes. Once the top two are announced, open the event page or scan the final QR code. You can move all or part of your early bets between the finalists. The combined early stake stays fixed. Choose “Move All” for a finalist to transfer the full early stake immediately. For a partial move or any new bets, choose “Save Bets” before the final vote closes. Early coins on the winner keep their original rate (usually 5×), even if moved. Bets on eliminated teams are lost. Anyone can add new bets at 1.3×. Once saved, new bets can only increase and must stay on that team. If you move 1,000 early coins to the winner and add 1,000 new coins there, the default payout is 6,300 RivalCoins. Reaching the final alone pays nothing.
 
 [FAQ 13]
 category=Online
