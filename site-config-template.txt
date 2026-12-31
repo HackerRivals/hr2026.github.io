@@ -258,7 +258,7 @@ answer=Scan the QR code for each round and sign in as a spectator. The free Wham
 category=Arena
 anchor=arena-investments
 question=When can I back an Arena team with RivalCoins?
-answer=If you’re 18 or older, complete the age check. Then enter the Arena as a spectator to collect 5,000 RivalCoins. From Round 1 until the Round 2 vote closes, go to “RivalCoin bets”, enter an amount for each team you want to back and choose “Save Bets”. During this window, saved bets can only increase. In the final, you can move early bets between the two finalists. Early coins on the winner pay 5× by default, even if you moved them. New bets on the winner pay 1.3×.
+answer=If you’re 18 or older, complete the age check. Then enter the Arena as a spectator to collect 5,000 RivalCoins. From Round 1 until the Round 2 vote closes, go to “RivalCoin bets”, enter an amount for each team you want to back and choose “Save Bets”. Choose “Bet All” on a team to bet your remaining whole RivalCoins on it immediately. During this window, saved bets can only increase. In the final, you can move early bets between the two finalists. Early coins on the winner pay 5× by default, even if you moved them. New bets on the winner pay 1.3×.
 
 [FAQ 12]
 category=Arena
@@ -271,7 +271,7 @@ answer=Judges’ rankings count for two-thirds of the score and spectator votes 
 category=Arena
 anchor=arena-final-picks
 question=Can I move my Arena bets between finalists or add new bets?
-answer=Yes. Once the top two are announced, open the event page or scan the final QR code. You can move all or part of your early bets between the finalists. The combined early stake stays fixed. Choose “Move All” for a finalist to transfer the full early stake immediately. For a partial move or any new bets, choose “Save Bets” before the final vote closes. Early coins on the winner keep their original rate (usually 5×), even if moved. Bets on eliminated teams are lost. Spectators aged 18 or older can add new bets at 1.3×. Once saved, new bets can only increase and must stay on that team. If you move 1,000 early coins to the winner and add 1,000 new coins there, the default payout is 6,300 RivalCoins. Reaching the final alone pays nothing.
+answer=Yes. Once the top two are announced, open the event page or scan the final QR code. You can move all or part of your early bets between the finalists. The combined early stake stays fixed. Choose “Move All” for a finalist to transfer the full early stake immediately. For a partial move or a bet you type in, choose “Save Bets” before the final vote closes. “Bet All” immediately puts your remaining whole RivalCoins on that finalist as a new 1.3× bet. It leaves your early bets in place. Early coins on the winner keep their original rate (usually 5×), even if moved. Bets on eliminated teams are lost. Spectators aged 18 or older can add new bets at 1.3×. Once saved, new bets can only increase and must stay on that team. If you move 1,000 early coins to the winner and add 1,000 new coins there, the default payout is 6,300 RivalCoins. Reaching the final alone pays nothing.
 
 [FAQ 13]
 category=Online
@@ -289,7 +289,7 @@ answer=No. Each showdown is a standalone competition for global leaderboard poin
 category=Online
 anchor=online-spectator
 question=How do I bet on an Online team with RivalCoins?
-answer=If you’re 18 or older, complete the age check. Then open the competition in <a href="https://app.hackerrivals.com/#events">Events</a> and choose “Enter as Spectator” to collect 1,000 RivalCoins. When betting opens, enter amounts for one or more teams and select “Save Bets”. You can place new bets or increase a saved bet until betting closes. You can’t reduce a saved bet or move it to another team. Bets never change the official finishing order. Online has no team vote. The free Whammy vote in Grid is separate. At the default 1.5× rate, a winning stake of 10,000 returns 15,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">RivalCoin terms and conditions</a>
+answer=If you’re 18 or older, complete the age check. Then open the competition in <a href="https://app.hackerrivals.com/#events">Events</a> and choose “Enter as Spectator” to collect 1,000 RivalCoins. When betting opens, enter amounts for one or more teams and select “Save Bets”. Or choose “Bet All” on a team to bet your remaining whole RivalCoins on it immediately. You can place new bets or increase a saved bet until betting closes. You can’t reduce a saved bet or move it to another team. Bets never change the official finishing order. Online has no team vote. The free Whammy vote in Grid is separate. At the default 1.5× rate, a winning stake of 10,000 returns 15,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">RivalCoin terms and conditions</a>
 
 [FAQ 16]
 category=Gatherings
@@ -321,7 +321,7 @@ answer=A judge starts the shared clock. Teams usually get 30 minutes to check in
 category=Gatherings
 anchor=agi-investments
 question=How do I use RivalCoins at AGI?
-answer=If you’re 18 or older, complete the age check. Then choose “Enter as Spectator” to collect 2,000 RivalCoins. During coding or the final betting window, enter amounts for one or more teams and choose “Save Bets”. You can raise a saved bet until betting closes, but you can’t reduce it or move it to another team. At the default 3× rate, a winning stake of 10,000 returns 30,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">Read the RivalCoin terms and conditions</a>.
+answer=If you’re 18 or older, complete the age check. Then choose “Enter as Spectator” to collect 2,000 RivalCoins. During coding or the final betting window, enter amounts for one or more teams and choose “Save Bets”. Or choose “Bet All” on a team to bet your remaining whole RivalCoins on it immediately. You can raise a saved bet until betting closes, but you can’t reduce it or move it to another team. At the default 3× rate, a winning stake of 10,000 returns 30,000 RivalCoins, including your stake. <a href="#rivalcoin-terms" aria-haspopup="dialog">Read the RivalCoin terms and conditions</a>.
 
 [FAQ 29]
 category=General
@@ -339,7 +339,7 @@ answer=Yes. New accounts start with 0 RivalCoins. Existing members keep their ba
 category=General
 anchor=rivalcoin-payouts
 question=How do bets and payouts change my RivalCoin balance?
-answer=Use the up and down controls to adjust a bet by 100 RivalCoins at a time, or type a whole number such as 25. Saved coins stay committed until the result. You can increase a bet while betting is open. Only in the Arena final can you move early bets between the two finalists. Payouts include the winning stake. You lose stakes on other teams. By default, bets on the winner pay 1.5× for Online and 3× for Gatherings AGI. In Arena, bets carried into the final pay 5× on the winner and new final bets pay 1.3× on the winner. Check the displayed rates before saving.
+answer=In live events and practice, “Bet All” adds the whole RivalCoins left in your displayed available balance to the selected team’s bet and saves it immediately. Amounts you’ve entered for other teams stay unsaved until you choose “Save Bets”. To set your own amount, use −100 and +100 to adjust a bet by 100 RivalCoins at a time, or type a whole number such as 25. Saved coins stay committed until the result. You can increase a bet while betting is open. Only in the Arena final can you move early bets between the two finalists. Payouts include the winning stake. You lose stakes on other teams. By default, bets on the winner pay 1.5× for Online and 3× for Gatherings AGI. In Arena, bets carried into the final pay 5× on the winner and new final bets pay 1.3× on the winner. Check the displayed rates before saving.
 
 [FAQ 24]
 category=General
